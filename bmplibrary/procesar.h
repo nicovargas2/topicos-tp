@@ -1,0 +1,12 @@
+#ifndef PROCESAR_H_INCLUDED
+#define PROCESAR_H_INCLUDED
+
+#define EXITO 0
+#define ERROR_DE_ARGUMENTOS 1
+#define ERROR_DE_ARCHIVO 2
+#define ERROR_DE_MEMORIA 3
+#define FORMATO_BMP_INVALIDO 4
+
+int procesar_imagen(int argc, char *argv[]);
+
+#endif // PROCESAR_H_INCLUDED

@@ -1,4 +1,5 @@
 #include "procesar.h"
+#include "utilidades.h"
 #include "bmp.h"
 
 /*
@@ -35,12 +36,12 @@ int procesar_imagen(int argc, char *argv[])
     for (int i = 0; i < argc; i++)
     {
 
-        if (stristr(filtros_validos, argv[i]) != NULL)
+        if (strstr(filtros_validos, argv[i]) != NULL)
         {
             filtros_a_aplicar[i] = argv[i];
             contador_filtros++;
         }
-        else if (stristr(argv[i], ".bmp") != NULL)
+        else if (strstr(argv[i], ".bmp") != NULL)
         {
             archivos_ingredientes[i] = argv[i];
         }
@@ -76,6 +77,6 @@ int procesar_imagen(int argc, char *argv[])
 
 void selector_filtro(const char *filtro, BMP *imagen)
 {
-    if (stristr(filtro, "info") != NULL)
+    if (strstr(filtro, "info") != NULL)
         info(imagen);
 }

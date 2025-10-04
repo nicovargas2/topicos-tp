@@ -7,6 +7,10 @@
 #define ERROR_DE_MEMORIA 3
 #define FORMATO_BMP_INVALIDO 4
 
+#include <string.h>
+#include <stdio.h>
+#include <stdint.h>
+
 int procesar_imagen(int argc, char *argv[]);
 
 #endif // PROCESAR_H_INCLUDED

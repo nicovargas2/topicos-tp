@@ -2,6 +2,10 @@
 #include "utilidades.h"
 #include "bmp.h"
 
+
+void selector_filtro(const char *filtro, BMP *imagen);
+
+
 /*
 info
 

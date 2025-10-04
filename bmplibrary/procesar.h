@@ -12,6 +12,6 @@
 #include <stdint.h>
 
 int procesar_imagen(int argc, char *argv[]);
-void selector_filtro(const char *filtro, BMP *imagen);
+
 
 #endif // PROCESAR_H_INCLUDED

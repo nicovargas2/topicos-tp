@@ -2,26 +2,16 @@
 #include "utilidades.h"
 #include "bmp.h"
 
-
-void selector_filtro(const char *filtro, BMP *imagen);
-
-
-/*
-info
-
-Archivo: imagen.bmp
-Tamaño del archivo: 270054 bytes
-Dimensiones: 320x240 pixeles
-Profundidad de color: 24 bits
-Compresión: No comprimido
-Offset de datos: 54 bytes
-Tamaño de imagen: 230400 bytes
-Padding por fila: 0 bytes
-*/
+void selector_filtro(const char *filtro, BMP *imagen)
+{
+    if (strstr(filtro, "info") != NULL)
+        info(imagen);
+    if (strstr(filtro, "help") != NULL)
+        help();
+}
 
 int procesar_imagen(int argc, char *argv[])
 {
-
     char *filtros_validos[] = {
         "negativo", "escala-de-grises",
         "espejar-horizontal", "espejar-vertical",
@@ -39,13 +29,17 @@ int procesar_imagen(int argc, char *argv[])
 
     for (int i = 0; i < argc; i++)
     {
-
-        if (strstr(filtros_validos, argv[i]) != NULL)
+        for (int j = 0; j < 20; i++)
         {
-            filtros_a_aplicar[i] = argv[i];
-            contador_filtros++;
+            if (filtros_validos[j] == filtros_a_aplicar[i])
+            {
+                filtros_a_aplicar[i] = argv[i];
+                contador_filtros++;
+                break;
+            }
         }
-        else if (strstr(argv[i], ".bmp") != NULL)
+
+        if (strstr(argv[i], ".bmp") != NULL)
         {
             archivos_ingredientes[i] = argv[i];
         }
@@ -62,8 +56,8 @@ int procesar_imagen(int argc, char *argv[])
 
     BMP *imagen;
 
-    fread(&imagen->fileheader, sizeof(BITMAPFILEHEADER), 1, PF);
-    fread(&imagen->infoheader, sizeof(BITMAPINFOHEADER), 1, PF);
+    fread(&(imagen->fileheader), sizeof(BITMAPFILEHEADER), 1, PF);
+    fread(&(imagen->infoheader), sizeof(BITMAPINFOHEADER), 1, PF);
 
     // VALIDAR BMP
     if (imagen->fileheader.bfType != 0x4D42)
@@ -77,10 +71,4 @@ int procesar_imagen(int argc, char *argv[])
         selector_filtro(filtros_a_aplicar[i], imagen);
 
     return EXITO;
-}
-
-void selector_filtro(const char *filtro, BMP *imagen)
-{
-    if (strstr(filtro, "info") != NULL)
-        info(imagen);
 }

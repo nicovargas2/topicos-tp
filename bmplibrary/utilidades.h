@@ -3,10 +3,10 @@
 
 #include "bmp.h"
 #include <stdio.h>
+#include <stdbool.h>
 
 void info(BMP *img);
-void validar(BMP *img);
-void verbose(BMP *img);
+bool validar(BMP *img);
 void help();
 
 #endif // UTILIDADES_H_INCLUDED

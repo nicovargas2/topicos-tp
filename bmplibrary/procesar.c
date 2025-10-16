@@ -2,14 +2,14 @@
 #include "utilidades.h"
 #include "bmp.h"
 
-void selector_filtro(int filtro, BMP *imagen)
+void selector_filtro(int filtro, BMP *imagen, int Verbose)
 {
     printf("selector_filtro\n");
 
     switch (filtro)
     {
-    case 16:
-        info(imagen);
+        case 16:
+            info(imagen);
         break;
     }
 }
@@ -17,16 +17,17 @@ void selector_filtro(int filtro, BMP *imagen)
 int procesar_imagen(int argc, char *argv[])
 {
     char *filtros_validos[] =
-        {
-            "negativo", "escala-de-grises",
-            "espejar-horizontal", "espejar-vertical",
-            "aumentar-contraste", "reducir-contraste",
-            "tonalidad-azul", "tonalidad-verde", "tonalidad-roja",
-            "recortar", "achicar",
-            "rotar-derecha", "rotar-izquierda",
-            "concatenar-horizontal", "concatenar-vertical",
-            "comodin",
-            "info", "validar", "verbose", "help"};
+    {
+        "negativo", "escala-de-grises",
+        "espejar-horizontal", "espejar-vertical",
+        "aumentar-contraste", "reducir-contraste",
+        "tonalidad-azul", "tonalidad-verde", "tonalidad-roja",
+        "recortar", "achicar",
+        "rotar-derecha", "rotar-izquierda",
+        "concatenar-horizontal", "concatenar-vertical",
+        "comodin",
+        "info", "validar", "verbose", "help"
+    };
 
     int contador_filtros = 0;
     int contador_ingredientes = 0;
@@ -43,6 +44,7 @@ int procesar_imagen(int argc, char *argv[])
     printf("------------------------\n");
 
     int eshelp = 0;
+    int esVerbose = 0;
     for (int i = 1; i < argc; i++)
     {
         printf("argumento: %s\n", argv[i]);
@@ -64,13 +66,15 @@ int procesar_imagen(int argc, char *argv[])
                 valido = 1;
                 if (strcmp("help", filtro) == 0)
                     eshelp = 1;
+                if (strcmp("verbose", filtro) == 0)
+                    esVerbose = 1;
                 break;
             }
             else
                 printf("no valido\n");
         }
 
-        if (valido == 1)
+        if (valido == 1||esVerbose ==1)
             continue;
 
         if (eshelp == 1)
@@ -115,23 +119,15 @@ int procesar_imagen(int argc, char *argv[])
     printf("Leyendo el archivo bmp...\n");
 
     BMP imagen;
+    imagen.fileName = archivo_ingrediente1;
     fread(&imagen.fileheader, sizeof(BITMAPFILEHEADER), 1, PF);
     fread(&imagen.infoheader, sizeof(BITMAPINFOHEADER), 1, PF);
-
-    printf("Validando el archivo bmp...\n");
-
-    // VALIDAR BMP
-    if (imagen.fileheader.bfType != 0x4D42)
-    {
-        fclose(PF);
-        return FORMATO_BMP_INVALIDO;
-    }
 
     printf("Aplicando filtros al archivo bmp...\n");
 
     // APLICAR FILTROS
     for (int i = 0; i < contador_filtros; i++)
-        selector_filtro(filtros_a_aplicar[i], &imagen);
+        selector_filtro(filtros_a_aplicar[i], &imagen, esVerbose);
 
     return EXITO;
 }

@@ -30,17 +30,79 @@ void info(BMP *img)
     printf("Padding por fila: %d bytes\n", padding);
 }
 
-void validar(BMP *img)
+bool validar(BMP *img)
 {
-}
+    printf("Validando %s...\n", img->fileName);
 
-void verbose(BMP *img);
+    // existe y permisos de lectura y escritura
+    FILE *PF = fopen(img->fileName, "r+b");
+    if (PF == NULL)
+    {
+        printf("ERROR: El archivo no existe ...\n");
+        return false;
+    }
+    fclose(PF);
+
+    printf("El archivo existe y tiene permisos de lectura y escritura ...\n");
+
+    // signature
+    if (img->fileheader.bfType != 0x4D42)
+    {
+        printf("ERROR: Signature BMP invalido ...\n");
+        return false;
+    }
+
+    printf("Signature BMP valido ...\n");
+
+    // profundidad
+    if (img->infoheader.biBitCount != 24)
+    {
+        printf("ERROR: Profundidad de color incorrecta (%d bits, esperado 24 bits) ...\n", img->infoheader.biBitCount);
+        return false;
+    }
+
+    printf("Profundidad de 24 bits confirmada ...\n");
+
+    // compresion
+    if (img->infoheader.biCompression != 0)
+    {
+        printf("ERROR: Compresion de archivo incorrecta (debe estar sin comprimir)");
+        return false;
+    }
+
+    printf("Compresion: No comprimida");
+
+    // dimensiones minimas
+    if (img->infoheader.biWidth < 1 || img->infoheader.biHeight < 1)
+    {
+        printf("ERROR: Dimensiones minimas incorrecta (deben ser mayores que 1x1)");
+        return false;
+    }
+
+    printf("Dimensiones: %d x %d pixeles (valida)\n", img->infoheader.biWidth, img->infoheader.biHeight);
+
+    return true;
+}
 
 void help()
 {
-    printf("Comandos bmpmanipuleitor\n");
-    printf("Ejemplo básico de uso:\n\n bmpmanipuleitor.exe --negativo imagen.bmp --escala-de-grises --aumentar-contraste=25\n\n");
+    printf("BMPMANIPULEITOR - Manipulador de imágenes BMP 24 bits\n");
     printf("\n\n");
+    printf("GRUPO: MEMORIA\n");
+    printf("Integrantes:\n");
+    printf("\t1. 38066850 - CAÑETE, Fernando:\n");
+    printf("\t1. 38066850 - CAÑETE, Fernando:\n");
+    printf("\t1. 38066850 - CAÑETE, Fernando:\n");
+
+    printf("EJEMPLOS:\n");
+    printf("bmpmanipuleitor.exe --negativo foto.bmp\n");
+    printf("bmpmanipuleitor.exe --info imagen.bmp --validar\n");
+    printf("bmpmanipuleitor.exe foto.bmp --verbose --escala-de-grises --aumentar-contraste=25\n\n");
+
+    printf("\n\n");
+    printf("FILTROS:\n");
+    printf(" --comodin\n");
+    printf("    - Funcionalidad personalizada del grupo\n");
     printf("Filtros basicos:\n");
     printf(" --negativo\n");
     printf("    - Cambia la imagen a negativo\n");
@@ -75,8 +137,6 @@ void help()
     printf("    - Una arriba de la otra, primero la primer imagen, alinear por ancho.\n");
     printf("\n\n");
     printf("Utilitarios:\n");
-    printf(" --comodin\n");
-    printf("    - Funcionalidad personalizada del grupo\n");
     printf(" --info\n");
     printf("    - Mostrar información del archivo BMP (dimensiones, tamaño, etc.)\n");
     printf(" --validar\n");

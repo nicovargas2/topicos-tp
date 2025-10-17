@@ -1,133 +1,167 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include "procesar.h"
-#include "utilidades.h"
-#include "bmp.h"
+// #include "utilidades.h"
+// #include "bmp.h"
 
-void selector_filtro(int filtro, BMP *imagen, int Verbose)
+// array con los filtros posibles
+const char *filtros[] = {
+    "--negativo",
+    "--escala-de-grises",
+    "--espejar-horizontal",
+    "--espejar-vertical",
+    "--aumentar-contraste",
+    "--reducir-contraste",
+    "--tonalidad-azul",
+    "--tonalidad-verde",
+    "--tonalidad-roja",
+    "--recortar",
+    "--achicar",
+    "--rotar-derecha",
+    "--rotar-izquierda",
+    "--concatenar-horizontal",
+    "--concatenar-vertical",
+    "--comodin",
+    "--info",
+    "--validar",
+    "--verbose",
+    "--help"};
+
+const int NUM_FILTROS = sizeof(filtros) / sizeof(filtros[0]);
+
+// Estructura para almacenar filtros con sus parametros
+typedef struct
 {
-    printf("selector_filtro\n");
+    char *filtro;
+    char *parametro;
+} FiltroConParametro;
 
-    switch (filtro)
+// Función para extraer filtro y parametro de un argumento
+FiltroConParametro extraer_filtro_parametro(char *argumento)
+{
+    FiltroConParametro resultado;
+    char *igual = strchr(argumento, '=');
+
+    if (igual != NULL)
     {
-        case 16:
-            info(imagen);
-        break;
+        // Hay un parametro
+        int longitud_filtro = igual - argumento;
+        resultado.filtro = malloc(longitud_filtro + 1);
+        strncpy(resultado.filtro, argumento, longitud_filtro);
+        resultado.filtro[longitud_filtro] = '\0';
+
+        // El parametro es lo que esta después del '='
+        resultado.parametro = malloc(strlen(igual + 1) + 1);
+        strcpy(resultado.parametro, igual + 1);
     }
+    else
+    {
+        // No hay parametro
+        resultado.filtro = malloc(strlen(argumento) + 1);
+        strcpy(resultado.filtro, argumento);
+        resultado.parametro = NULL;
+    }
+
+    return resultado;
 }
 
 int procesar_imagen(int argc, char *argv[])
 {
-    char *filtros_validos[] =
-    {
-        "negativo", "escala-de-grises",
-        "espejar-horizontal", "espejar-vertical",
-        "aumentar-contraste", "reducir-contraste",
-        "tonalidad-azul", "tonalidad-verde", "tonalidad-roja",
-        "recortar", "achicar",
-        "rotar-derecha", "rotar-izquierda",
-        "concatenar-horizontal", "concatenar-vertical",
-        "comodin",
-        "info", "validar", "verbose", "help"
-    };
+    // Arrays para clasificar los argumentos
+    FiltroConParametro filtros_a_aplicar[argc]; // Array para filtros validos con parametros
+    char *filtros_no_validos[argc];             // Array para filtros invalidos
+    int count_validos = 0;                      // Contador de filtros validos
+    int count_no_validos = 0;                   // Contador de filtros invalidos
 
-    int contador_filtros = 0;
-    int contador_ingredientes = 0;
-    int filtros_a_aplicar[20];
-    /* inicializar como cadenas vacías para poder comprobar su primer caracter */
-    char archivo_ingrediente1[30] = {0};
-    char archivo_ingrediente2[30] = {0};
+    printf("Analizando argumentos del programa...\n\n");
 
-    printf("------------------------\n");
-    printf("Cantidad de argumentos: %d\n", argc);
-    printf("arg: %s\n", argv[0]);
-    printf("arg: %s\n", argv[1]);
-    printf("arg: %s\n", argv[2]);
-    printf("------------------------\n");
-
-    int eshelp = 0;
-    int esVerbose = 0;
+    // Analizar cada argumento (empezamos desde 1 para saltar el nombre del programa)
     for (int i = 1; i < argc; i++)
     {
-        printf("argumento: %s\n", argv[i]);
-        printf("verificando si es filtro valido...\n");
-        int valido = 0;
+        int es_valido = 0; // Flag para verificar si el argumento es valido
 
-        for (int j = 0; j < 20; j++)
+        // Extraer filtro y parametro del argumento
+        FiltroConParametro filtro_parseado = extraer_filtro_parametro(argv[i]);
+
+        // Comparar solo la parte del filtro con cada filtro valido
+        for (int j = 0; j < NUM_FILTROS; j++)
         {
-            printf("filtro %d: %s ... ", j, filtros_validos[j]);
-
-            char *filtro = argv[i] + 2; // saltear los dos guiones --
-
-            if (strcmp(filtros_validos[j], filtro) == 0)
+            if (strcmp(filtro_parseado.filtro, filtros[j]) == 0)
             {
-                printf("valido\n");
-                /* guardar en la siguiente posición disponible, no en i */
-                filtros_a_aplicar[contador_filtros] = j;
-                contador_filtros++;
-                valido = 1;
-                if (strcmp("help", filtro) == 0)
-                    eshelp = 1;
-                if (strcmp("verbose", filtro) == 0)
-                    esVerbose = 1;
-                break;
+                // El filtro es valido
+                filtros_a_aplicar[count_validos] = filtro_parseado;
+                count_validos++;
+                es_valido = 1;
+                break; // Salir del bucle interno
+            }
+        }
+
+        // Si no es valido, agregarlo al array de filtros no validos y liberar memoria
+        if (!es_valido)
+        {
+            filtros_no_validos[count_no_validos] = argv[i];
+            count_no_validos++;
+            // Liberar memoria del filtro parseado que no se usa
+            free(filtro_parseado.filtro);
+            if (filtro_parseado.parametro)
+            {
+                free(filtro_parseado.parametro);
+            }
+        }
+    }
+
+    // Mostrar resultados
+    printf("=== RESULTADO DEL ANALISIS ===\n\n");
+
+    // Mostrar filtros validos
+    printf("Filtros validos a aplicar (%d):\n", count_validos);
+    if (count_validos > 0)
+    {
+        for (int i = 0; i < count_validos; i++)
+        {
+            if (filtros_a_aplicar[i].parametro != NULL)
+            {
+                printf("%d) %s = %s\n", i + 1, filtros_a_aplicar[i].filtro, filtros_a_aplicar[i].parametro);
             }
             else
-                printf("no valido\n");
-        }
-
-        if (valido == 1||esVerbose ==1)
-            continue;
-
-        if (eshelp == 1)
-            break;
-
-        printf("verificando si es ingrediente valido...\n");
-        if (strstr(argv[i], ".bmp") != NULL)
-        {
-            printf("%s es ingrediente\n", argv[i]);
-            /* comprobar el primer caracter para ver si la cadena está vacía */
-            if (archivo_ingrediente1[0] == '\0')
-                strcpy(archivo_ingrediente1, argv[i]);
-            else if (archivo_ingrediente2[0] == '\0')
-                strcpy(archivo_ingrediente2, argv[i]);
-            else
-                break;
-
-            contador_ingredientes++;
-        }
-        else
-        {
-            printf("error\n");
-            return ERROR_DE_ARGUMENTOS;
+            {
+                printf("%d) %s\n", i + 1, filtros_a_aplicar[i].filtro);
+            }
         }
     }
-
-    printf("fin de verificacion de filtro valido\n");
-
-    if (eshelp == 1)
+    else
     {
-        help();
-        return EXITO;
+        printf("(ninguno)\n");
     }
 
-    printf("Abriendo el archivo bmp (%s)...\n", archivo_ingrediente1);
+    printf("\n");
 
-    // LEER EL ARCHIVO BMP
-    FILE *PF = fopen(archivo_ingrediente1, "rb");
-    if (PF == NULL)
-        return ERROR_DE_ARCHIVO;
+    // Mostrar filtros no validos
+    printf("Filtros no validos (%d):\n", count_no_validos);
+    if (count_no_validos > 0)
+    {
+        for (int i = 0; i < count_no_validos; i++)
+        {
+            printf("%d) %s\n", i + 1, filtros_no_validos[i]);
+        }
+    }
+    else
+    {
+        printf("(ninguno)\n");
+    }
 
-    printf("Leyendo el archivo bmp...\n");
+    printf("\n");
 
-    BMP imagen;
-    imagen.fileName = archivo_ingrediente1;
-    fread(&imagen.fileheader, sizeof(BITMAPFILEHEADER), 1, PF);
-    fread(&imagen.infoheader, sizeof(BITMAPINFOHEADER), 1, PF);
-
-    printf("Aplicando filtros al archivo bmp...\n");
-
-    // APLICAR FILTROS
-    for (int i = 0; i < contador_filtros; i++)
-        selector_filtro(filtros_a_aplicar[i], &imagen, esVerbose);
+    // Liberar memoria de los filtros validos
+    for (int i = 0; i < count_validos; i++)
+    {
+        free(filtros_a_aplicar[i].filtro);
+        if (filtros_a_aplicar[i].parametro)
+        {
+            free(filtros_a_aplicar[i].parametro);
+        }
+    }
 
     return EXITO;
 }

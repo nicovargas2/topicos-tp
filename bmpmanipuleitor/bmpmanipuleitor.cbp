@@ -11,12 +11,12 @@
 				<Option object_output="obj/Debug/" />
 				<Option type="1" />
 				<Option compiler="gcc" />
+				<Option parameters="--info --no-valido --help --negativo" />
 				<Compiler>
 					<Add option="-g" />
 				</Compiler>
 				<Linker>
-					<!-- Enlazar la librería estática creada en ../bmplibrary/bin/Debug -->
-					<Add option="..\/bmplibrary\/bin\/Debug\/libbmplibrary.a" />
+					<Add library="../bmplibrary/bin/Debug/libbmplibrary.a" />
 				</Linker>
 			</Target>
 			<Target title="Release">

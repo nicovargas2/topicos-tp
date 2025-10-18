@@ -29,6 +29,8 @@
 				</Compiler>
 				<Linker>
 					<Add option="-s" />
+					<!-- Enlazar la versión Debug de la librería si no hay Release disponible -->
+					<Add option="..\/bmplibrary\/bin\/Debug\/libbmplibrary.a" />
 				</Linker>
 			</Target>
 		</Build>

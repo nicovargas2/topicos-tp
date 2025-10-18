@@ -29,6 +29,7 @@ typedef struct
 
 typedef struct
 {
+    char* fileName;
     BITMAPFILEHEADER fileheader;
     BITMAPINFOHEADER infoheader;
 } BMP;

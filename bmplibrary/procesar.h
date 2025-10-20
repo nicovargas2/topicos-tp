@@ -7,6 +7,11 @@
 #define ERROR_DE_MEMORIA 3
 #define FORMATO_BMP_INVALIDO 4
 
+
+#define MAX_ARCHIVOS_BMP 2
+// Mínimo: "a.bmp" = 5 caracteres
+#define LONG_MIN_NOMBRE_BMP 5
+
 #include <string.h>
 #include <stdio.h>
 #include <stdint.h>

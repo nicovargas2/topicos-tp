@@ -90,9 +90,9 @@ void help()
     printf("\n\n");
     printf("GRUPO: MEMORIA\n");
     printf("Integrantes:\n");
-    printf("\t1. 38066850 - CAÑETE, Fernando:\n");
-    printf("\t1. 38066850 - CAÑETE, Fernando:\n");
-    printf("\t1. 38066850 - CAÑETE, Fernando:\n");
+    printf("\t1. 38.066.850 - CAÑETE, Fernando\n");
+    printf("\t2. 34.779.704 - VARGAS, Nicolas\n");
+    printf("\t3. 46.572.734 - ZAMORA, Juan Ignacio \n");
 
     printf("EJEMPLOS:\n");
     printf("bmpmanipuleitor.exe --negativo foto.bmp\n");

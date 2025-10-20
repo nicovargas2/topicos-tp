@@ -34,6 +34,10 @@
 				</Linker>
 			</Target>
 		</Build>
+		<Unit filename="argumentos.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="argumentos.h" />
 		<Unit filename="bmp.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -62,6 +66,10 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="rotaciones.h" />
+		<Unit filename="tdaFiltro.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="tdaFiltro.h" />
 		<Unit filename="utilidades.c">
 			<Option compilerVar="CC" />
 		</Unit>

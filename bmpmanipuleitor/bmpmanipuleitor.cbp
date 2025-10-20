@@ -11,7 +11,7 @@
 				<Option object_output="obj/Debug/" />
 				<Option type="1" />
 				<Option compiler="gcc" />
-				<Option parameters="--info --no-valido --help --negativo" />
+				<Option parameters="--info --no-valido --help --validar --achicar=125 --escala-de-grises imagen1.bmp.exe --negativo --negativo --negativo=37 imagen2.bmp imagen3.bmp -p comando --recortar=10=10" />
 				<Compiler>
 					<Add option="-g" />
 				</Compiler>
@@ -29,7 +29,6 @@
 				</Compiler>
 				<Linker>
 					<Add option="-s" />
-					<!-- Enlazar la versión Debug de la librería si no hay Release disponible -->
 					<Add option="..\/bmplibrary\/bin\/Debug\/libbmplibrary.a" />
 				</Linker>
 			</Target>

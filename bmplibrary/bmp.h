@@ -2,6 +2,7 @@
 #define BMP_H_INCLUDED
 
 #include <stdint.h>
+#pragma pack(push, 1) // Alinear estructuras a 1 byte
 
 typedef struct
 {
@@ -33,5 +34,9 @@ typedef struct
     BITMAPFILEHEADER fileheader;
     BITMAPINFOHEADER infoheader;
 } BMP;
+
+int cargar_archivo_bmp(const char *nombre_archivo, BMP *bmp);
+int guardar_archivo_bmp(const char *nombre_archivo, const BMP *bmp);
+void liberar_memoria_bmp(BMP *bmp);
 
 #endif // BMP_H_INCLUDED

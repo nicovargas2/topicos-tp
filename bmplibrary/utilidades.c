@@ -17,8 +17,7 @@ Padding por fila: 0 bytes
 
 void info(BMP *img)
 {
-
-    printf("Archivo: imagen.bmp\n");
+    printf("Archivo:  %s\n", img->fileName);
     printf("Tamaño del archivo: %u bytes\n", img->fileheader.bfSize);
     printf("Dimensiones: %d x %d pixeles\n", img->infoheader.biWidth, img->infoheader.biHeight);
     printf("Profundidad de color: %d bits\n", img->infoheader.biBitCount);
@@ -48,11 +47,11 @@ bool validar(BMP *img)
     // signature
     if (img->fileheader.bfType != 0x4D42)
     {
-        printf("ERROR: Signature BMP invalido ...\n");
+        printf("ERROR: Signature BMP inválido ...\n");
         return false;
     }
 
-    printf("Signature BMP valido ...\n");
+    printf("Signature BMP válido ...\n");
 
     // profundidad
     if (img->infoheader.biBitCount != 24)
@@ -66,27 +65,29 @@ bool validar(BMP *img)
     // compresion
     if (img->infoheader.biCompression != 0)
     {
-        printf("ERROR: Compresion de archivo incorrecta (debe estar sin comprimir)");
+        printf("ERROR: Compresión de archivo incorrecta (debe estar sin comprimir)");
         return false;
     }
 
-    printf("Compresion: No comprimida");
+    printf("Compresión: No comprimida");
 
     // dimensiones minimas
     if (img->infoheader.biWidth < 1 || img->infoheader.biHeight < 1)
     {
-        printf("ERROR: Dimensiones minimas incorrecta (deben ser mayores que 1x1)");
+        printf("ERROR: Dimensiones mínimas incorrecta (deben ser mayores que 1x1)");
         return false;
     }
 
-    printf("Dimensiones: %d x %d pixeles (valida)\n", img->infoheader.biWidth, img->infoheader.biHeight);
+    printf("Dimensiones: %d x %d pixeles (válida)\n", img->infoheader.biWidth, img->infoheader.biHeight);
 
     return true;
 }
 
 void help()
 {
+    printf("****************************************************************\n");
     printf("BMPMANIPULEITOR - Manipulador de imágenes BMP 24 bits\n");
+    printf("****************************************************************\n");
     printf("\n\n");
     printf("GRUPO: MEMORIA\n");
     printf("Integrantes:\n");
@@ -101,9 +102,11 @@ void help()
 
     printf("\n\n");
     printf("FILTROS:\n");
+    printf("\n\n");
     printf(" --comodin\n");
     printf("    - Funcionalidad personalizada del grupo\n");
-    printf("Filtros basicos:\n");
+    printf("\n\n");
+    printf("Filtros básicos:\n");
     printf(" --negativo\n");
     printf("    - Cambia la imagen a negativo\n");
     printf(" --escala-de-grises\n");
@@ -112,7 +115,7 @@ void help()
     printf(" --espejar-vertical\n");
     printf("    - Espeja la imagen horizontal o verticalmente\n");
     printf("\n\n");
-    printf("Filtros con parametros:\n");
+    printf("Filtros con parámetros:\n");
     printf(" --aumentar-contraste=<factor%%>\n");
     printf(" --reducir-contraste=<factor%%>\n");
     printf("    - Aumentar o reducir el contraste\n");
@@ -145,4 +148,5 @@ void help()
     printf("    - Modo detallado de ejecución con mensajes informativos\n");
     printf(" --help\n");
     printf("    - Mostrar ayuda de uso y lista de comandos disponibles\n");
+    printf("\n\n");
 }

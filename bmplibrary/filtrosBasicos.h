@@ -1,7 +1,17 @@
 #ifndef FILTROSBASICOS_H_INCLUDED
 #define FILTROSBASICOS_H_INCLUDED
 
+#include <string.h>
+#include <stdio.h>
+#include <stdint.h>
 #include "bmp.h"
+
+#define EXITO 0
+#define ERROR_DE_ARGUMENTOS 1
+#define ERROR_DE_ARCHIVO 2
+#define ERROR_DE_MEMORIA 3
+#define FORMATO_BMP_INVALIDO 4
+
 
 void negativo(BMP *img);
 void escala_de_grises(BMP *img);

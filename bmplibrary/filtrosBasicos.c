@@ -3,8 +3,9 @@
 
 void negativo(BMP *img) {}
 
-int escala_de_grises(char * fileName)
+int escala_de_grises(char *fileName)
 {
+    char *nombre_archivo_procesado;
 
     FILE *pf = fopen(fileName, "rb");
     if (!pf)
@@ -13,8 +14,18 @@ int escala_de_grises(char * fileName)
     }
 
     BMP img;
-    fread(&img.fileheader,sizeof(BITMAPFILEHEADER),1,pf);
-    fread(&img.infoheader,sizeof(BITMAPINFOHEADER),1,pf);
+
+    // ✅ INICIALIZAR fileName
+    img.fileName = malloc(strlen(fileName) + 1);
+    if (img.fileName == NULL)
+    {
+        fclose(pf);
+        return ERROR_DE_MEMORIA;
+    }
+    strcpy(img.fileName, fileName);
+
+    fread(&img.fileheader, sizeof(BITMAPFILEHEADER), 1, pf);
+    fread(&img.infoheader, sizeof(BITMAPINFOHEADER), 1, pf);
 
     int width = img.infoheader.biWidth;
     int height = img.infoheader.biHeight;
@@ -75,9 +86,12 @@ int escala_de_grises(char * fileName)
         // el padding al final de la fila queda intacto
     }
 
-    guardar_archivo_bmp( "C:\\imgtp\\unlam_2_gris2.bmp",&img, data, dataSize);
+    generar_nombre_archivo(&img, "escala-de-grises", &nombre_archivo_procesado);
+
+    guardar_archivo_bmp(nombre_archivo_procesado, &img, data, dataSize);
 
     free(data);
+    free(img.fileName);
     return 0;
 }
 
@@ -138,7 +152,7 @@ void espejar_horizontal(BMP *img)
         }
     }
 
-    //crearImagenBMP(img, img->fileName, data, dataSize);
+    // crearImagenBMP(img, img->fileName, data, dataSize);
     free(data);
 }
 
@@ -202,6 +216,6 @@ void espejar_vertical(BMP *img)
 
     free(tmpRow);
 
-    //crearImagenBMP(img, img->fileName, data, dataSize);
+    // crearImagenBMP(img, img->fileName, data, dataSize);
     free(data);
 }

@@ -2,11 +2,22 @@
 
 void negativo(BMP *img) {}
 
-void escala_de_grises(BMP *img)
+int escala_de_grises(char * fileName)
 {
-    int width = img->infoheader.biWidth;
-    int height = img->infoheader.biHeight;
-    int bpp = img->infoheader.biBitCount;
+
+    FILE *pf = fopen(fileName, "rb");
+    if (!pf)
+    {
+        return ERROR_DE_MEMORIA;
+    }
+
+    BMP img;
+    fread(&img.fileheader,sizeof(BITMAPFILEHEADER),1,pf);
+    fread(&img.infoheader,sizeof(BITMAPINFOHEADER),1,pf);
+
+    int width = img.infoheader.biWidth;
+    int height = img.infoheader.biHeight;
+    int bpp = img.infoheader.biBitCount;
 
     int abs_height = (height > 0) ? height : -height;
     int bottom_up = (height > 0) ? 1 : 0;
@@ -17,28 +28,26 @@ void escala_de_grises(BMP *img)
 
     if (!data)
     {
+        fclose(pf);
         return ERROR_DE_MEMORIA;
     }
 
-     FILE *pf = fopen(img->fileName, "rb");
-    if (!pf)
-    {
-        free(data);
-        return;
-    }
-
     // Ir al offset de los bits y leer
-    if (fseek(pf, img->fileheader.bfOffBits, SEEK_SET) != 0)
+    if (fseek(pf, img.fileheader.bfOffBits, SEEK_SET) != 0)
     {
+        fclose(pf);
         free(data);
         return ERROR_DE_ARCHIVO;
     }
 
     if (fread(data, 1, dataSize, pf) != dataSize)
     {
+        fclose(pf);
         free(data);
         return ERROR_DE_ARCHIVO;
     }
+
+    fclose(pf);
 
     // Recorrer píxeles
     for (int y = 0; y < abs_height; y++)
@@ -65,9 +74,10 @@ void escala_de_grises(BMP *img)
         // el padding al final de la fila queda intacto
     }
 
-    crearImagenBMP(img, img->fileName, data, dataSize);
+    guardar_archivo_bmp( "C:\\imgtp\\unlam_2_gris2.bmp",&img, data, dataSize);
 
     free(data);
+    return 0;
 }
 
 void espejar_horizontal(BMP *img)
@@ -127,7 +137,7 @@ void espejar_horizontal(BMP *img)
         }
     }
 
-    crearImagenBMP(img, img->fileName, data, dataSize);
+    //crearImagenBMP(img, img->fileName, data, dataSize);
     free(data);
 }
 
@@ -191,6 +201,6 @@ void espejar_vertical(BMP *img)
 
     free(tmpRow);
 
-    crearImagenBMP(img, img->fileName, data, dataSize);
+    //crearImagenBMP(img, img->fileName, data, dataSize);
     free(data);
 }

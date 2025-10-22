@@ -76,7 +76,7 @@ void liberar_memoria_bmp(BMP *bmp)
     }
 }
 
-static inline int row_bytes(int width, int bpp)
+int row_bytes(int width, int bpp)
 {
     int bytesPerPixel = bpp / 8;
     int raw = width * bytesPerPixel;

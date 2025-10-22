@@ -14,7 +14,8 @@ void mostrar_archivos_bmp(char *archivos_bmp[], int cont_archivos_bmp);
 int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos, char *archivos_bmp[], const int cont_archivos_bmp);
 
 // array con los filtros existentes, sin parametros
-const char *filtros_sin_param[] = {
+const char *filtros_sin_param[] =
+{
     "--negativo",              // Fer
     "--escala-de-grises",      // Nico
     "--espejar-horizontal",    // Fer
@@ -31,7 +32,8 @@ const char *filtros_sin_param[] = {
 };
 
 // array con los filtros existentes, con parametros
-const char *filtros_con_param[] = {
+const char *filtros_con_param[] =
+{
     "--aumentar-contraste", // Fer
     "--reducir-contraste",  // Fer
     "--tonalidad-azul",     // Nico
@@ -42,7 +44,8 @@ const char *filtros_con_param[] = {
 };
 
 // Mapeo de filtros a índices
-const char *tabla_filtros_indices[] = {
+const char *tabla_filtros_indices[] =
+{
     "--negativo",              // 0
     "--escala-de-grises",      // 1
     "--espejar-horizontal",    // 2
@@ -84,14 +87,14 @@ int procesar_imagen(int argc, char *argv[])
     // int resultado_bmp_imagen_2;
 
     int resultado_clasificar = clasificar_argumentos(argc, argv,
-                                                     filtros_a_aplicar,
-                                                     &cont_filtros_validos,
-                                                     filtros_no_validos,
-                                                     &cont_filtros_no_validos,
-                                                     archivos_bmp,
-                                                     &cont_archivos_bmp,
-                                                     NUM_FILTROS_SIN_PARAM,
-                                                     NUM_FILTROS_CON_PARAM);
+                               filtros_a_aplicar,
+                               &cont_filtros_validos,
+                               filtros_no_validos,
+                               &cont_filtros_no_validos,
+                               archivos_bmp,
+                               &cont_archivos_bmp,
+                               NUM_FILTROS_SIN_PARAM,
+                               NUM_FILTROS_CON_PARAM);
 
     if (resultado_clasificar != EXITO)
     {
@@ -102,8 +105,8 @@ int procesar_imagen(int argc, char *argv[])
     for (int i = 0; i < cont_filtros_validos; i++)
     {
         if (strcmp(filtros_a_aplicar[i].filtro, "--help") == 0 ||
-            strcmp(filtros_a_aplicar[i].filtro, "--validar") == 0 ||
-            strcmp(filtros_a_aplicar[i].filtro, "--verbose") == 0)
+                strcmp(filtros_a_aplicar[i].filtro, "--validar") == 0 ||
+                strcmp(filtros_a_aplicar[i].filtro, "--verbose") == 0)
         {
             if (strcmp(filtros_a_aplicar[i].filtro, "--help") == 0)
             {
@@ -130,7 +133,7 @@ int procesar_imagen(int argc, char *argv[])
         return ERROR_SIN_ARCHIVOS_BMP;
     }
 
-    /* este sector de codigo es una prueba, hay que eliminarlo luego 
+    /* este sector de codigo es una prueba, hay que eliminarlo luego
     if (cont_archivos_bmp == 1)
     {
         // cargar BMP 1
@@ -142,7 +145,7 @@ int procesar_imagen(int argc, char *argv[])
         }
 
         info(&bmp_imagen_1);
-        
+
         free(bmp_imagen_1.fileName);
     }
     */
@@ -293,6 +296,13 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
         }
     }
 
+    if(!validar(archivos_bmp[0]))
+    {
+        return FORMATO_BMP_INVALIDO;
+    }
+
+    int resultado = 0;
+
     for (int i = 0; i < count_indices; i++)
     {
         switch (indices_a_procesar[i].indice)
@@ -302,8 +312,11 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
             //así se llama la función
             //negativo(archivos_bmp, cont_archivos_bmp);
             break;
-            case 1:
+        case 1:
             printf("Aplicando filtro --escala-de-grises\n");
+            resultado = escala_de_grises(archivos_bmp[0]);
+            if(resultado != 0)
+                printf("ERROR: codigo %d\n",resultado);
             break;
         case 2:
             printf("Aplicando filtro --espejo-horizontal\n");
@@ -319,6 +332,7 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
             break;
         case 6:
             printf("Aplicando filtro --concatenar-horizontal\n");
+
             break;
         case 7:
             printf("Aplicando filtro --concatenar-vertical\n");
@@ -360,6 +374,8 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
             break;
         } // fin del switch
     } // fin del for
+
+
 
     return EXITO;
 }

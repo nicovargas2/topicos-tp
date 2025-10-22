@@ -6,7 +6,7 @@
 #include <stdbool.h>
 
 void info(BMP *img);
-bool validar(BMP *img);
+bool validar(char * fileName);
 void help();
 
 #endif // UTILIDADES_H_INCLUDED

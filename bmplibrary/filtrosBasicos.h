@@ -4,6 +4,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <stdint.h>
+#include <stdlib.h>
 #include "bmp.h"
 
 #define EXITO 0
@@ -14,7 +15,7 @@
 
 
 void negativo(BMP *img);
-void escala_de_grises(BMP *img);
+int escala_de_grises(char * fileName);
 void espejar_horizontal(BMP *img);
 void espejar_vertical(BMP *img);
 

@@ -38,7 +38,7 @@ typedef struct
 } BMP;
 
 int cargar_archivo_bmp(const char *nombre_archivo, BMP *bmp);
-int guardar_archivo_bmp(const char *nombre_archivo, const BMP *bmp);
+int guardar_archivo_bmp(const char *nombre_archivo, const BMP *bmp, uint8_t *data, size_t dataSize);
 void liberar_memoria_bmp(BMP *bmp);
 
 #endif // BMP_H_INCLUDED

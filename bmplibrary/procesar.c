@@ -5,6 +5,7 @@
 #include "argumentos.h"
 #include "utilidades.h"
 #include "bmp.h"
+#include "filtrosBasicos.h"
 
 void liberar_memoria_filtros(Filtro *filtros_a_aplicar, const int cont_filtros_validos);
 void liberar_memoria_archivos_bmp(char *archivos_bmp[], const int cont_archivos_bmp);

@@ -69,16 +69,16 @@ bool validar(char * fileName)
     // compresion
     if (img.infoheader.biCompression != 0)
     {
-        printf("ERROR: Compresión de archivo incorrecta (debe estar sin comprimir)");
+        printf("ERROR: Compresión de archivo incorrecta (debe estar sin comprimir)\n");
         return false;
     }
 
-    printf("Compresión: No comprimida");
+    printf("Compresión: No comprimida\n");
 
     // dimensiones minimas
     if (img.infoheader.biWidth < 1 || img.infoheader.biHeight < 1)
     {
-        printf("ERROR: Dimensiones mínimas incorrecta (deben ser mayores que 1x1)");
+        printf("ERROR: Dimensiones mínimas incorrecta (deben ser mayores que 1x1)\n");
         return false;
     }
 

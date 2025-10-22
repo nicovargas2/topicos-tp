@@ -11,7 +11,7 @@
 				<Option object_output="obj/Debug/" />
 				<Option type="1" />
 				<Option compiler="gcc" />
-				<Option parameters="C:\imagenes\imagen3x3.bmp --negativo=" />
+				<Option parameters="imagen3x3.bmp --escala-de-grises" />
 				<Compiler>
 					<Add option="-g" />
 				</Compiler>

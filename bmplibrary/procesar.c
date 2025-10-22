@@ -6,6 +6,7 @@
 #include "utilidades.h"
 #include "bmp.h"
 #include "filtrosBasicos.h"
+#include "filtrosConParam.h"
 
 void liberar_memoria_filtros(Filtro *filtros_a_aplicar, const int cont_filtros_validos);
 void liberar_memoria_archivos_bmp(char *archivos_bmp[], const int cont_archivos_bmp);
@@ -354,12 +355,15 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
             break;
         case 12:
             printf("Aplicando filtro --tonalidad-azul=%s\n", indices_a_procesar[i].parametro);
+            tonalidad_azul(archivos_bmp[0], atoi(indices_a_procesar[i].parametro));
             break;
         case 13:
             printf("Aplicando filtro --tonalidad-verde=%s\n", indices_a_procesar[i].parametro);
+            tonalidad_verde(archivos_bmp[0], atoi(indices_a_procesar[i].parametro));
             break;
         case 14:
             printf("Aplicando filtro --tonalidad-roja=%s\n", indices_a_procesar[i].parametro);
+            tonalidad_roja(archivos_bmp[0], atoi(indices_a_procesar[i].parametro));
             break;
         case 15:
             printf("Aplicando filtro --recortar=%s\n", indices_a_procesar[i].parametro);

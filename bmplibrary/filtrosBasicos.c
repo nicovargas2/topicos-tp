@@ -15,7 +15,7 @@ int escala_de_grises(char *fileName)
 
     BMP img;
 
-    // ✅ INICIALIZAR fileName
+    // INICIALIZAR fileName
     img.fileName = malloc(strlen(fileName) + 1);
     if (img.fileName == NULL)
     {

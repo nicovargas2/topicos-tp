@@ -70,7 +70,7 @@ bool validar_parametro(const char *filtro, const char *parametro)
     return (valor >= 0 && valor <= 100);
 }
 
-// Función para extraer filtro y parametro de un argumento
+// Función para extraer filtro y parámetro de un argumento
 int extraer_filtro_parametro(char *argumento, Filtro *resultado)
 {
     char *igual = strchr(argumento, '=');
@@ -89,11 +89,11 @@ int extraer_filtro_parametro(char *argumento, Filtro *resultado)
         strncpy(resultado->filtro, argumento, longitud_filtro);
         resultado->filtro[longitud_filtro] = '\0';
 
-        // El parametro es lo que esta después del '='
+        // El parámetro es lo que esta después del '='
         resultado->parametro = malloc(strlen(igual + 1) + 1);
         if (resultado->parametro == NULL)
         {
-            printf("Error de memoria al almacenar parametro.\n");
+            printf("Error de memoria al almacenar parámetro.\n");
             return ERROR_DE_MEMORIA;
         }
 
@@ -115,9 +115,17 @@ int extraer_filtro_parametro(char *argumento, Filtro *resultado)
     return EXITO;
 }
 
-int clasificar_argumentos(int argc, char *argv[], Filtro filtros_a_aplicar[], int *cont_filtros_validos, char *filtros_no_validos[], int *cont_filtros_no_validos, char *archivos_bmp[], int *cont_archivos_bmp, const int NUM_FILTROS_SIN_PARAM, const int NUM_FILTROS_CON_PARAM)
+int clasificar_argumentos(int argc, char *argv[],
+                          Filtro filtros_a_aplicar[],
+                          int *cont_filtros_validos,
+                          char *filtros_no_validos[],
+                          int *cont_filtros_no_validos,
+                          char *archivos_bmp[],
+                          int *cont_archivos_bmp,
+                          const int NUM_FILTROS_SIN_PARAM,
+                          const int NUM_FILTROS_CON_PARAM)
 {
-    printf("Analizando argumentos del programa...\n\n");
+    // printf("Analizando argumentos del programa...\n\n");
 
     // Analizar cada argumento (empezamos desde 1 para saltar el nombre del programa)
     for (int i = 1; i < argc; i++)
@@ -151,11 +159,11 @@ int clasificar_argumentos(int argc, char *argv[], Filtro filtros_a_aplicar[], in
         }
         // Si no es archivo BMP, procesar como filtro
 
-        // Extraer filtro y parametro del argumento
+        // Extraer filtro y parámetro del argumento
         Filtro filtro_parseado;
         if (extraer_filtro_parametro(argv[i], &filtro_parseado) != EXITO)
         {
-            printf("Error al extraer filtro y parametro.\n");
+            printf("Error al extraer filtro y parámetro.\n");
             return ERROR_DE_MEMORIA;
         }
 
@@ -166,7 +174,7 @@ int clasificar_argumentos(int argc, char *argv[], Filtro filtros_a_aplicar[], in
             {
                 if (filtro_parseado.parametro != NULL)
                 {
-                    // Filtro sin parametro no debe tener parametro
+                    // Filtro sin parámetro no debe tener parametro
                     es_valido = 0;
                     break; // Salir del bucle interno
                 }
@@ -174,7 +182,7 @@ int clasificar_argumentos(int argc, char *argv[], Filtro filtros_a_aplicar[], in
                 // Verificar si el filtro ya existe antes de agregarlo
                 if (!filtro_ya_existe(filtros_a_aplicar, *cont_filtros_validos, filtro_parseado.filtro))
                 {
-                    // El filtro es valido y no está duplicado
+                    // El filtro es válido y no está duplicado
                     filtros_a_aplicar[*cont_filtros_validos] = filtro_parseado;
                     (*cont_filtros_validos)++;
                     es_valido = 1;
@@ -200,13 +208,13 @@ int clasificar_argumentos(int argc, char *argv[], Filtro filtros_a_aplicar[], in
             {
                 if (strcmp(filtro_parseado.filtro, filtros_con_param[j]) == 0)
                 {
-                    // Verificar que tenga parametro válido
+                    // Verificar que tenga parámetro válido
                     if (validar_parametro(filtro_parseado.filtro, filtro_parseado.parametro))
                     {
                         // Verificar si el filtro ya existe antes de agregarlo
                         if (!filtro_ya_existe(filtros_a_aplicar, *cont_filtros_validos, filtro_parseado.filtro))
                         {
-                            // El filtro es valido y no está duplicado
+                            // El filtro es válido y no está duplicado
                             filtros_a_aplicar[*cont_filtros_validos] = filtro_parseado;
                             (*cont_filtros_validos)++;
                             es_valido = 1;
@@ -224,8 +232,8 @@ int clasificar_argumentos(int argc, char *argv[], Filtro filtros_a_aplicar[], in
                     }
                     else
                     {
-                        // No tiene parametro válido, no es valido
-                        printf("\n* * * ERROR: Parametro invalido para el filtro '%s'. * * * \n \n", filtro_parseado.filtro);
+                        // No tiene parámetro válido, no es valido
+                        printf("\n* * * ERROR: Parámetro inválido para el filtro '%s'. * * * \n \n", filtro_parseado.filtro);
                         es_valido = 0;
                     }
                     break; // Salir del bucle interno

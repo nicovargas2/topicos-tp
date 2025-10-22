@@ -1,14 +1,24 @@
 #ifndef FILTROSCONPARAM_H_INCLUDED
 #define FILTROSCONPARAM_H_INCLUDED
 
+#include <string.h>
+#include <stdio.h>
+#include <stdint.h>
+#include <stdlib.h>
 #include "bmp.h"
 
-void aumentar_contraste(BMP *img, float factor);
-void reducir_contraste(BMP *img, float factor);
-void tonalidad_azul(BMP *img, float factor);
-void tonalidad_verde(BMP *img, float factor);
-void tonalidad_roja(BMP *img, float factor);
-void recortar(BMP *img, float factor);
-void achicar(BMP *img, float factor);
+#define EXITO 0
+#define ERROR_DE_ARGUMENTOS 1
+#define ERROR_DE_ARCHIVO 2
+#define ERROR_DE_MEMORIA 3
+#define FORMATO_BMP_INVALIDO 4
+
+int aumentar_contraste(char *fileName, int factor);
+int reducir_contraste(char *fileName, int factor);
+int tonalidad_azul(char *fileName, int factor);
+int tonalidad_verde(char *fileName, int factor);
+int tonalidad_roja(char *fileName, int factor);
+int recortar(char *fileName, int factor);
+int achicar(char *fileName, int factor);
 
 #endif // FILTROSCONPARAM_H_INCLUDED

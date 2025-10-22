@@ -29,23 +29,27 @@ void info(BMP *img)
     printf("Padding por fila: %d bytes\n", padding);
 }
 
-bool validar(BMP *img)
+bool validar(char * fileName)
 {
-    printf("Validando %s...\n", img->fileName);
+    printf("Validando %s...\n", fileName);
 
     // existe y permisos de lectura y escritura
-    FILE *PF = fopen(img->fileName, "r+b");
-    if (PF == NULL)
+    FILE *pf = fopen(fileName, "r+b");
+    if (!pf)
     {
         printf("ERROR: El archivo no existe ...\n");
         return false;
     }
-    fclose(PF);
+
+    BMP img;
+    fread(&img.fileheader,sizeof(BITMAPFILEHEADER),1,pf);
+    fread(&img.infoheader,sizeof(BITMAPINFOHEADER),1,pf);
+    fclose(pf);
 
     printf("El archivo existe y tiene permisos de lectura y escritura ...\n");
 
     // signature
-    if (img->fileheader.bfType != 0x4D42)
+    if (img.fileheader.bfType != 0x4D42)
     {
         printf("ERROR: Signature BMP inválido ...\n");
         return false;
@@ -54,16 +58,16 @@ bool validar(BMP *img)
     printf("Signature BMP válido ...\n");
 
     // profundidad
-    if (img->infoheader.biBitCount != 24)
+    if (img.infoheader.biBitCount != 24)
     {
-        printf("ERROR: Profundidad de color incorrecta (%d bits, esperado 24 bits) ...\n", img->infoheader.biBitCount);
+        printf("ERROR: Profundidad de color incorrecta (%d bits, esperado 24 bits) ...\n", img.infoheader.biBitCount);
         return false;
     }
 
     printf("Profundidad de 24 bits confirmada ...\n");
 
     // compresion
-    if (img->infoheader.biCompression != 0)
+    if (img.infoheader.biCompression != 0)
     {
         printf("ERROR: Compresión de archivo incorrecta (debe estar sin comprimir)");
         return false;
@@ -72,13 +76,13 @@ bool validar(BMP *img)
     printf("Compresión: No comprimida");
 
     // dimensiones minimas
-    if (img->infoheader.biWidth < 1 || img->infoheader.biHeight < 1)
+    if (img.infoheader.biWidth < 1 || img.infoheader.biHeight < 1)
     {
         printf("ERROR: Dimensiones mínimas incorrecta (deben ser mayores que 1x1)");
         return false;
     }
 
-    printf("Dimensiones: %d x %d pixeles (válida)\n", img->infoheader.biWidth, img->infoheader.biHeight);
+    printf("Dimensiones: %d x %d pixeles (válida)\n", img.infoheader.biWidth, img.infoheader.biHeight);
 
     return true;
 }

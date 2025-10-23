@@ -168,6 +168,7 @@ int tonalidad_verde(char *fileName, int factor)
 
 }
 
+// El factor es un porcentaje a aplicar al canal rojo
 int tonalidad_roja(char *fileName, int factor)
 {
     char *nombre_archivo_procesado;
@@ -427,7 +428,7 @@ int reducir_contraste(char *fileName, int factor)
         return ERROR_DE_ARCHIVO;
     }
     if (verbose)
-        printf("[INFO] Guardando resultado: %d\n", outputFileName);
+        printf("[INFO] Guardando resultado: %s\n", outputFileName);
 
     if (verbose)
         printf("[INFO] Filtro reducir-contraste completado exitosamente\n");
@@ -436,5 +437,13 @@ int reducir_contraste(char *fileName, int factor)
     return 0;
 }
 
-int recortar(char *fileName, int factor) {}
-int achicar(char *fileName, int factor) {}
+int recortar(char *fileName, int factor)
+{
+    //pendiente
+    return 0;
+}
+int achicar(char *fileName, int factor)
+{
+    //pendiente
+    return 0;
+}

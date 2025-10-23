@@ -18,7 +18,7 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
 // array con los filtros existentes, sin parametros
 const char *filtros_sin_param[] =
     {
-        "--negativo",              // Fer
+        "--negativo",              // Nico
         "--escala-de-grises",      // Nico
         "--espejar-horizontal",    // Fer
         "--espejar-vertical",      // Fer
@@ -125,6 +125,7 @@ int procesar_imagen(int argc, char *argv[])
             else if (strcmp(filtros_a_aplicar[i].filtro, "--validar") == 0)
             {
                 solo_validar = true;
+                verbose_mode = true;
             }
         }
     }
@@ -134,23 +135,6 @@ int procesar_imagen(int argc, char *argv[])
         printf("No se proporcionaron archivos BMP para procesar.\n");
         return ERROR_SIN_ARCHIVOS_BMP;
     }
-
-    /* este sector de codigo es una prueba, hay que eliminarlo luego
-    if (cont_archivos_bmp == 1)
-    {
-        // cargar BMP 1
-        resultado_bmp_imagen_1 = cargar_archivo_bmp(archivos_bmp[0], &bmp_imagen_1);
-        if (resultado_bmp_imagen_1 != EXITO)
-        {
-            printf("Error al cargar el archivo BMP '%s'. Código de error: %d\n", archivos_bmp[0], resultado_bmp_imagen_1);
-            return resultado_bmp_imagen_1; // Propagar el error
-        }
-
-        info(&bmp_imagen_1);
-
-        free(bmp_imagen_1.fileName);
-    }
-    */
 
     if (solo_validar)
     {
@@ -304,7 +288,7 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
     }
 
     int resultado = 0;
-    int factor ;
+
     for (int i = 0; i < count_indices; i++)
     {
 
@@ -312,8 +296,9 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
         {
         case 0:
             printf("Aplicando filtro --negativo\n");
-            // así se llama la función
-            // negativo(archivos_bmp, cont_archivos_bmp);
+            resultado = negativo(archivos_bmp[0]);
+            if (resultado != 0)
+                printf("ERROR: codigo %d\n", resultado);
             break;
         case 1:
             printf("Aplicando filtro --escala-de-grises\n");
@@ -353,20 +338,20 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
             printf("Aplicando filtro --info\n");
             break;
         case 10:
-            printf("Aplicando filtro --aumentar-contraste=%d\n", indices_a_procesar[i].parametro);
-            resultado = aumentar_contraste(archivos_bmp[0],  atoi(indices_a_procesar[i].parametro));
+            printf("Aplicando filtro --aumentar-contraste=%s\n", indices_a_procesar[i].parametro);
+            resultado = aumentar_contraste(archivos_bmp[0], atoi(indices_a_procesar[i].parametro));
             if (resultado != 0)
                 printf("ERROR: codigo %d\n", resultado);
             break;
         case 11:
             printf("Aplicando filtro --reducir-contraste=%s\n", indices_a_procesar[i].parametro);
-            resultado = reducir_contraste(archivos_bmp[0],  atoi(indices_a_procesar[i].parametro));
+            resultado = reducir_contraste(archivos_bmp[0], atoi(indices_a_procesar[i].parametro));
             if (resultado != 0)
                 printf("ERROR: codigo %d\n", resultado);
             break;
         case 12:
             printf("Aplicando filtro --tonalidad-azul=%s\n", indices_a_procesar[i].parametro);
-            tonalidad_azul(archivos_bmp[0],  atoi(indices_a_procesar[i].parametro));
+            tonalidad_azul(archivos_bmp[0], atoi(indices_a_procesar[i].parametro));
             break;
         case 13:
             printf("Aplicando filtro --tonalidad-verde=%s\n", indices_a_procesar[i].parametro);

@@ -157,7 +157,7 @@ int tonalidad_verde(char *fileName, int factor)
             pixel[1] = (uint8_t)verde;
         }
     }// fin del filtro
-        
+
     generar_nombre_archivo(&img, "tonalidad-verde", &nombre_archivo_procesado);
 
     guardar_archivo_bmp(nombre_archivo_procesado, &img, data, dataSize);
@@ -254,14 +254,8 @@ int tonalidad_roja(char *fileName, int factor)
 
 int aumentar_contraste(char *fileName, int factor)
 {
-
-    bool verbose = true;
-
-    if (verbose)
+    if (verbose_mode)
         printf("[INFO] Aplicando filtro: aumentar-contraste\n");
-
-    if(factor>100||factor<0)
-        return ERROR_DE_ARGUMENTOS;
 
     float factorBGR = (factor / 100) * 255;
 
@@ -333,23 +327,23 @@ int aumentar_contraste(char *fileName, int factor)
 
     if (guardar_archivo_bmp(outputFileName, &img, data, dataSize)!=0)
     {
-        if (verbose)
+        if (verbose_mode)
             printf("[INFO] no se pudo guardar el archivo de salida: %s\n", outputFileName);
 
         free(data);
         return ERROR_DE_ARCHIVO;
     }
-    if (verbose)
+    if (verbose_mode)
         printf("[INFO] Guardando resultado: %s\n", outputFileName);
 
-    if (verbose)
+    if (verbose_mode)
         printf("[INFO] Filtro aumentar-contraste completado exitosamente\n");
 
     free(data);
     return 0;
 }
 
-int reducir_contraste(char *fileName, float factor)
+int reducir_contraste(char *fileName, int factor)
 {
 
     bool verbose = true;

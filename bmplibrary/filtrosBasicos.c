@@ -1,14 +1,13 @@
 #include "filtrosBasicos.h"
 #include "bmp.h"
 
-int negativo(char *fileName){}
+int negativo(char *fileName) {}
 
 int escala_de_grises(char *fileName)
 {
 
     if (verbose_mode)
         printf("[INFO] Aplicando filtro: escala-de-grises\n");
-
 
     char *nombre_archivo_procesado;
 
@@ -85,19 +84,18 @@ int escala_de_grises(char *fileName)
         // el padding al final de la fila queda intacto
     }
 
- 
     generar_nombre_archivo(&img, "escala-de-grises", &nombre_archivo_procesado);
 
-    if (guardar_archivo_bmp(outputFileName, &img, data, dataSize)!=0)
+    if (guardar_archivo_bmp(nombre_archivo_procesado, &img, data, dataSize) != 0)
     {
         if (verbose_mode)
-            printf("[INFO] no se pudo guardar el archivo de salida: %s\n",outputFileName);
+            printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
 
         free(data);
         return ERROR_DE_ARCHIVO;
     }
     if (verbose_mode)
-        printf("[INFO] Guardando resultado: %s\n",outputFileName);
+        printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
 
     if (verbose_mode)
         printf("[INFO] Filtro escala-de-grises completado exitosamente\n");
@@ -109,10 +107,10 @@ int escala_de_grises(char *fileName)
 
 int espejar_horizontal(char *fileName)
 {
-     bool verbose = true;
-
-    if (verbose)
+    if (verbose_mode)
         printf("[INFO] Aplicando filtro: espejar-horizontal\n");
+
+    char *nombre_archivo_procesado;
 
     FILE *pf = fopen(fileName, "rb");
     if (!pf)
@@ -176,19 +174,18 @@ int espejar_horizontal(char *fileName)
         }
     }
 
- 
-generar_nombre_archivo(&img, "espejar-horizontal", &nombre_archivo_procesado);
+    generar_nombre_archivo(&img, "espejar-horizontal", &nombre_archivo_procesado);
 
-    if (guardar_archivo_bmp(outputFileName, &img, data, dataSize)!=0)
+    if (guardar_archivo_bmp(nombre_archivo_procesado, &img, data, dataSize) != 0)
     {
         if (verbose_mode)
-            printf("[INFO] no se pudo guardar el archivo de salida: %s\n",outputFileName);
+            printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
 
         free(data);
         return ERROR_DE_ARCHIVO;
     }
     if (verbose_mode)
-        printf("[INFO] Guardando resultado: %s\n",outputFileName);
+        printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
 
     if (verbose_mode)
         printf("[INFO] Filtro espejar-horizontal completado exitosamente\n");
@@ -197,12 +194,14 @@ generar_nombre_archivo(&img, "espejar-horizontal", &nombre_archivo_procesado);
     return 0;
 }
 
-int espejar_vertical(char*fileName)
+int espejar_vertical(char *fileName)
 {
     bool verbose = true;
 
     if (verbose)
         printf("[INFO] Aplicando filtro: espejar-vertical\n");
+
+    char *nombre_archivo_procesado;
 
     FILE *pf = fopen(fileName, "rb");
     if (!pf)
@@ -250,12 +249,14 @@ int espejar_vertical(char*fileName)
     int bytesPerPixel = bpp / 8;
     uint8_t *tempRow = malloc(rowSize);
 
-    if (!tempRow) {
+    if (!tempRow)
+    {
         free(data);
         return ERROR_DE_MEMORIA;
     }
 
-    for (int y = 0; y < abs_height / 2; y++) {
+    for (int y = 0; y < abs_height / 2; y++)
+    {
         int topRowIndex = bottom_up ? (abs_height - 1 - y) : y;
         int bottomRowIndex = bottom_up ? y : (abs_height - 1 - y);
 
@@ -267,9 +268,24 @@ int espejar_vertical(char*fileName)
         memcpy(bottomRow, tempRow, rowSize);
     }
 
-    free(tmpRow);
+    free(tempRow);
 
-    //crearImagenBMP(img, img->fileName, data, dataSize);
+    generar_nombre_archivo(&img, "espejar-vertical", &nombre_archivo_procesado);
+
+    if (guardar_archivo_bmp(nombre_archivo_procesado, &img, data, dataSize) != 0)
+    {
+        if (verbose_mode)
+            printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
+
+        free(data);
+        return ERROR_DE_ARCHIVO;
+    }
+    if (verbose_mode)
+        printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
+
+    if (verbose_mode)
+        printf("[INFO] Filtro espejar-vertical completado exitosamente\n");
+
     free(data);
     return 0;
 }

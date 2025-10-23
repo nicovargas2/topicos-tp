@@ -3,13 +3,14 @@
 
 int negativo(char *fileName){}
 
-// int escala_de_grises(char * fileName, bool verbose)
 int escala_de_grises(char *fileName)
 {
-    bool verbose = true;
 
-    if (verbose)
+    if (verbose_mode)
         printf("[INFO] Aplicando filtro: escala-de-grises\n");
+
+
+    char *nombre_archivo_procesado;
 
     FILE *pf = fopen(fileName, "rb");
     if (!pf)
@@ -18,6 +19,16 @@ int escala_de_grises(char *fileName)
     }
 
     BMP img;
+
+    // INICIALIZAR fileName
+    img.fileName = malloc(strlen(fileName) + 1);
+    if (img.fileName == NULL)
+    {
+        fclose(pf);
+        return ERROR_DE_MEMORIA;
+    }
+    strcpy(img.fileName, fileName);
+
     fread(&img.fileheader, sizeof(BITMAPFILEHEADER), 1, pf);
     fread(&img.infoheader, sizeof(BITMAPINFOHEADER), 1, pf);
 
@@ -71,25 +82,28 @@ int escala_de_grises(char *fileName)
             pixel[1] = gris;
             pixel[2] = gris;
         }
+        // el padding al final de la fila queda intacto
     }
 
-    char * outputFileName = "GRUPO_MEMORIA_escala-de-grises_imagen.bmp";
+ 
+    generar_nombre_archivo(&img, "escala-de-grises", &nombre_archivo_procesado);
 
     if (guardar_archivo_bmp(outputFileName, &img, data, dataSize)!=0)
     {
-        if (verbose)
+        if (verbose_mode)
             printf("[INFO] no se pudo guardar el archivo de salida: %s\n",outputFileName);
 
         free(data);
         return ERROR_DE_ARCHIVO;
     }
-    if (verbose)
+    if (verbose_mode)
         printf("[INFO] Guardando resultado: %s\n",outputFileName);
 
-    if (verbose)
+    if (verbose_mode)
         printf("[INFO] Filtro escala-de-grises completado exitosamente\n");
 
     free(data);
+    free(img.fileName);
     return 0;
 }
 
@@ -162,20 +176,21 @@ int espejar_horizontal(char *fileName)
         }
     }
 
-    char * outputFileName = "GRUPO_MEMORIA_espejar-horizontal_imagen.bmp";
+ 
+generar_nombre_archivo(&img, "espejar-horizontal", &nombre_archivo_procesado);
 
     if (guardar_archivo_bmp(outputFileName, &img, data, dataSize)!=0)
     {
-        if (verbose)
+        if (verbose_mode)
             printf("[INFO] no se pudo guardar el archivo de salida: %s\n",outputFileName);
 
         free(data);
         return ERROR_DE_ARCHIVO;
     }
-    if (verbose)
+    if (verbose_mode)
         printf("[INFO] Guardando resultado: %s\n",outputFileName);
 
-    if (verbose)
+    if (verbose_mode)
         printf("[INFO] Filtro espejar-horizontal completado exitosamente\n");
 
     free(data);
@@ -252,24 +267,9 @@ int espejar_vertical(char*fileName)
         memcpy(bottomRow, tempRow, rowSize);
     }
 
-    free(tempRow);
+    free(tmpRow);
 
-    char * outputFileName = "GRUPO_MEMORIA_espejar-vertical_imagen.bmp";
-
-    if (guardar_archivo_bmp(outputFileName, &img, data, dataSize)!=0)
-    {
-        if (verbose)
-            printf("[INFO] no se pudo guardar el archivo de salida: %s\n",outputFileName);
-
-        free(data);
-        return ERROR_DE_ARCHIVO;
-    }
-    if (verbose)
-        printf("[INFO] Guardando resultado: %s\n",outputFileName);
-
-    if (verbose)
-        printf("[INFO] Filtro espejar-vertical completado exitosamente\n");
-
+    //crearImagenBMP(img, img->fileName, data, dataSize);
     free(data);
     return 0;
 }

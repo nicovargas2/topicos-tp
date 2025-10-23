@@ -1,7 +1,43 @@
 #include <stdlib.h>
 #include <stdio.h>
+#include <string.h>
 #include "bmp.h"
 #include "procesar.h"
+
+
+void generar_nombre_archivo(BMP *bmp, const char *nombre_filtro, char **nombre_archivo_salida)
+{
+    const char *GRUPO = "MEMORIA";
+    
+    // Extraer solo el nombre del archivo sin extensión
+    char *nombre_base = malloc(strlen(bmp->fileName) + 1);
+    strcpy(nombre_base, bmp->fileName);
+    
+    // Buscar el último punto para quitar la extensión .bmp
+    char *punto = strrchr(nombre_base, '.');
+    if (punto != NULL) {
+        *punto = '\0'; // Cortar la cadena en el punto
+    }
+    
+    // Calcular el tamaño necesario para el nombre completo
+    // GRUPO + "_" + nombre_filtro + "_" + nombre_base + ".bmp" + '\0'
+    size_t longitud_total = strlen(GRUPO) + 1 + strlen(nombre_filtro) + 1 + strlen(nombre_base) + 4 + 1;
+    
+    // Reservar memoria para el nombre del archivo de salida
+    *nombre_archivo_salida = malloc(longitud_total);
+    if (*nombre_archivo_salida == NULL) {
+        printf("Error: No se pudo reservar memoria para el nombre del archivo.\n");
+        free(nombre_base);
+        return;
+    }
+    
+    // Construir el nombre: GRUPO_filtro_archivo.bmp
+    snprintf(*nombre_archivo_salida, longitud_total, "%s_%s_%s.bmp", GRUPO, nombre_filtro, nombre_base);
+    
+    free(nombre_base);
+}
+
+
 
 int cargar_archivo_bmp(const char *nombre_archivo, BMP *bmp)
 {

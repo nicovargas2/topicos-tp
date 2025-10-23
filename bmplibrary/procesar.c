@@ -6,6 +6,7 @@
 #include "utilidades.h"
 #include "bmp.h"
 #include "filtrosBasicos.h"
+#include "filtrosConParam.h"
 
 void liberar_memoria_filtros(Filtro *filtros_a_aplicar, const int cont_filtros_validos);
 void liberar_memoria_archivos_bmp(char *archivos_bmp[], const int cont_archivos_bmp);
@@ -16,55 +17,55 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
 
 // array con los filtros existentes, sin parametros
 const char *filtros_sin_param[] =
-{
-    "--negativo",              // Fer
-    "--escala-de-grises",      // Nico
-    "--espejar-horizontal",    // Fer
-    "--espejar-vertical",      // Fer
-    "--rotar-derecha",         // Nico
-    "--rotar-izquierda",       // Nico
-    "--concatenar-horizontal", // Fer
-    "--concatenar-vertical",   // Fer
-    "--comodin",               // Fer-Nico
-    "--info",                  // Fer
-    "--validar",               // Fer
-    "--verbose",               // Nico-Fer
-    "--help"                   // Fer
+    {
+        "--negativo",              // Fer
+        "--escala-de-grises",      // Nico
+        "--espejar-horizontal",    // Fer
+        "--espejar-vertical",      // Fer
+        "--rotar-derecha",         // Nico
+        "--rotar-izquierda",       // Nico
+        "--concatenar-horizontal", // Fer
+        "--concatenar-vertical",   // Fer
+        "--comodin",               // Fer-Nico
+        "--info",                  // Fer
+        "--validar",               // Fer
+        "--verbose",               // Nico-Fer
+        "--help"                   // Fer
 };
 
 // array con los filtros existentes, con parametros
 const char *filtros_con_param[] =
-{
-    "--aumentar-contraste", // Fer
-    "--reducir-contraste",  // Fer
-    "--tonalidad-azul",     // Nico
-    "--tonalidad-verde",    // Nico
-    "--tonalidad-roja",     // Nico
-    "--recortar",           //
-    "--achicar"             //??
+    {
+        "--aumentar-contraste", // Fer
+        "--reducir-contraste",  // Fer
+        "--tonalidad-azul",     // Nico
+        "--tonalidad-verde",    // Nico
+        "--tonalidad-roja",     // Nico
+        "--recortar",           //
+        "--achicar"             //??
 };
 
 // Mapeo de filtros a índices
 const char *tabla_filtros_indices[] =
-{
-    "--negativo",              // 0
-    "--escala-de-grises",      // 1
-    "--espejar-horizontal",    // 2
-    "--espejar-vertical",      // 3
-    "--rotar-derecha",         // 4
-    "--rotar-izquierda",       // 5
-    "--concatenar-horizontal", // 6
-    "--concatenar-vertical",   // 7
-    "--comodin",               // 8
-    "--info",                  // 9
-    "--aumentar-contraste",    // 10
-    "--reducir-contraste",     // 11
-    "--tonalidad-azul",        // 12
-    "--tonalidad-verde",       // 13
-    "--tonalidad-roja",        // 14
-    "--recortar",              // 15
-    "--achicar",               // 16
-    "--validar"                // 17
+    {
+        "--negativo",              // 0
+        "--escala-de-grises",      // 1
+        "--espejar-horizontal",    // 2
+        "--espejar-vertical",      // 3
+        "--rotar-derecha",         // 4
+        "--rotar-izquierda",       // 5
+        "--concatenar-horizontal", // 6
+        "--concatenar-vertical",   // 7
+        "--comodin",               // 8
+        "--info",                  // 9
+        "--aumentar-contraste",    // 10
+        "--reducir-contraste",     // 11
+        "--tonalidad-azul",        // 12
+        "--tonalidad-verde",       // 13
+        "--tonalidad-roja",        // 14
+        "--recortar",              // 15
+        "--achicar",               // 16
+        "--validar"                // 17
 };
 const int FILTROS_INDICES_TOTAL = 18; // Índice máximo
 
@@ -88,14 +89,14 @@ int procesar_imagen(int argc, char *argv[])
     // int resultado_bmp_imagen_2;
 
     int resultado_clasificar = clasificar_argumentos(argc, argv,
-                               filtros_a_aplicar,
-                               &cont_filtros_validos,
-                               filtros_no_validos,
-                               &cont_filtros_no_validos,
-                               archivos_bmp,
-                               &cont_archivos_bmp,
-                               NUM_FILTROS_SIN_PARAM,
-                               NUM_FILTROS_CON_PARAM);
+                                                     filtros_a_aplicar,
+                                                     &cont_filtros_validos,
+                                                     filtros_no_validos,
+                                                     &cont_filtros_no_validos,
+                                                     archivos_bmp,
+                                                     &cont_archivos_bmp,
+                                                     NUM_FILTROS_SIN_PARAM,
+                                                     NUM_FILTROS_CON_PARAM);
 
     if (resultado_clasificar != EXITO)
     {
@@ -106,8 +107,8 @@ int procesar_imagen(int argc, char *argv[])
     for (int i = 0; i < cont_filtros_validos; i++)
     {
         if (strcmp(filtros_a_aplicar[i].filtro, "--help") == 0 ||
-                strcmp(filtros_a_aplicar[i].filtro, "--validar") == 0 ||
-                strcmp(filtros_a_aplicar[i].filtro, "--verbose") == 0)
+            strcmp(filtros_a_aplicar[i].filtro, "--validar") == 0 ||
+            strcmp(filtros_a_aplicar[i].filtro, "--verbose") == 0)
         {
             if (strcmp(filtros_a_aplicar[i].filtro, "--help") == 0)
             {
@@ -297,7 +298,7 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
         }
     }
 
-    if(!validar(archivos_bmp[0]))
+    if (!validar(archivos_bmp[0]))
     {
         return FORMATO_BMP_INVALIDO;
     }
@@ -313,14 +314,14 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
         {
         case 0:
             printf("Aplicando filtro --negativo\n");
-            //así se llama la función
-            //negativo(archivos_bmp, cont_archivos_bmp);
+            // así se llama la función
+            // negativo(archivos_bmp, cont_archivos_bmp);
             break;
         case 1:
             printf("Aplicando filtro --escala-de-grises\n");
             resultado = escala_de_grises(archivos_bmp[0]);
-            if(resultado != 0)
-                printf("ERROR: codigo %d\n",resultado);
+            if (resultado != 0)
+                printf("ERROR: codigo %d\n", resultado);
             break;
         case 2:
             printf("Aplicando filtro --espejo-horizontal\n");
@@ -366,12 +367,15 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
             break;
         case 12:
             printf("Aplicando filtro --tonalidad-azul=%s\n", indices_a_procesar[i].parametro);
+            tonalidad_azul(archivos_bmp[0], atoi(indices_a_procesar[i].parametro));
             break;
         case 13:
             printf("Aplicando filtro --tonalidad-verde=%s\n", indices_a_procesar[i].parametro);
+            tonalidad_verde(archivos_bmp[0], atoi(indices_a_procesar[i].parametro));
             break;
         case 14:
             printf("Aplicando filtro --tonalidad-roja=%s\n", indices_a_procesar[i].parametro);
+            tonalidad_roja(archivos_bmp[0], atoi(indices_a_procesar[i].parametro));
             break;
         case 15:
             printf("Aplicando filtro --recortar=%s\n", indices_a_procesar[i].parametro);
@@ -387,8 +391,6 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
             break;
         } // fin del switch
     } // fin del for
-
-
 
     return EXITO;
 }

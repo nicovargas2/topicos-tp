@@ -60,6 +60,6 @@ dkms.conf
 *.layout
 bin/
 obj/
-
+bmpmanipuleitor/*.bmp
 # VS Code configuration
 .vscode/

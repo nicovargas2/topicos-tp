@@ -11,7 +11,7 @@
 				<Option object_output="obj/Debug/" />
 				<Option type="1" />
 				<Option compiler="gcc" />
-				<Option parameters="unlam_2.bmp --escala-de-grises  --tonalidad-azul=100" />
+				<Option parameters="unlam_2.bmp --negativo --help --tonalidad-azul=250 --tonalidad-roja  --tonalidad-verde=50" />
 				<Compiler>
 					<Add option="-g" />
 				</Compiler>

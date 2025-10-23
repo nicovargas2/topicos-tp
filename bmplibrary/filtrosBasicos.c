@@ -1,7 +1,102 @@
 #include "filtrosBasicos.h"
 #include "bmp.h"
 
-int negativo(char *fileName) {}
+int negativo(char *fileName)
+{
+    if (verbose_mode)
+        printf("[INFO] Aplicando filtro: negativo\n");
+
+    char *nombre_archivo_procesado;
+
+    FILE *pf = fopen(fileName, "rb");
+    if (!pf)
+    {
+        if (verbose_mode)
+            printf("[INFO] No se pudo abrir el archivo: %s\n", fileName);
+        return ERROR_DE_ARCHIVO;
+    }
+
+    BMP img;
+
+    // INICIALIZAR fileName
+    img.fileName = malloc(strlen(fileName) + 1);
+    if (img.fileName == NULL)
+    {
+        fclose(pf);
+        return ERROR_DE_MEMORIA;
+    }
+    strcpy(img.fileName, fileName);
+
+    fread(&img.fileheader, sizeof(BITMAPFILEHEADER), 1, pf);
+    fread(&img.infoheader, sizeof(BITMAPINFOHEADER), 1, pf);
+
+    int width = img.infoheader.biWidth;
+    int height = img.infoheader.biHeight;
+    int bpp = img.infoheader.biBitCount;
+
+    int abs_height = (height > 0) ? height : -height;
+    int bottom_up = (height > 0) ? 1 : 0;
+    int rowSize = row_bytes(width, bpp);
+
+    size_t dataSize = (size_t)rowSize * (size_t)abs_height;
+    uint8_t *data = malloc(dataSize);
+
+    if (!data)
+    {
+        fclose(pf);
+        return ERROR_DE_MEMORIA;
+    }
+
+    if (fseek(pf, img.fileheader.bfOffBits, SEEK_SET) != 0)
+    {
+        fclose(pf);
+        free(data);
+        return ERROR_DE_ARCHIVO;
+    }
+
+    if (fread(data, 1, dataSize, pf) != dataSize)
+    {
+        fclose(pf);
+        free(data);
+        return ERROR_DE_ARCHIVO;
+    }
+
+    fclose(pf);
+
+    for (int y = 0; y < abs_height; y++)
+    {
+        int rowIndex = bottom_up ? (abs_height - 1 - y) : y;
+        uint8_t *row = data + (size_t)rowIndex * rowSize;
+        for (int x = 0; x < width; x++)
+        {
+            uint8_t *pixel = row + x * 3;
+            pixel[0] = 255 - pixel[0]; // Blue
+            pixel[1] = 255 - pixel[1]; // Green
+            pixel[2] = 255 - pixel[2]; // Red
+        }
+        // el padding al final de la fila queda intacto
+    }
+
+    generar_nombre_archivo(&img, "negativo", &nombre_archivo_procesado);
+
+    if (guardar_archivo_bmp(nombre_archivo_procesado, &img, data, dataSize) != 0)
+    {
+        if (verbose_mode)
+            printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
+
+        free(data);
+        return ERROR_DE_ARCHIVO;
+    }
+    if (verbose_mode)
+        printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
+
+    if (verbose_mode)
+        printf("[INFO] Filtro negativo completado exitosamente\n");
+
+    free(data);
+    free(img.fileName);
+    return 0;
+}
 
 int escala_de_grises(char *fileName)
 {
@@ -246,7 +341,7 @@ int espejar_vertical(char *fileName)
 
     fclose(pf);
 
-    int bytesPerPixel = bpp / 8;
+    // int bytesPerPixel = bpp / 8;
     uint8_t *tempRow = malloc(rowSize);
 
     if (!tempRow)

@@ -31,7 +31,8 @@ void info(BMP *img)
 
 bool validar(char * fileName)
 {
-    printf("Validando %s...\n", fileName);
+    if(verbose_mode)
+        printf("Validando %s...\n", fileName);
 
     // existe y permisos de lectura y escritura
     FILE *pf = fopen(fileName, "r+b");
@@ -46,7 +47,8 @@ bool validar(char * fileName)
     fread(&img.infoheader,sizeof(BITMAPINFOHEADER),1,pf);
     fclose(pf);
 
-    printf("El archivo existe y tiene permisos de lectura y escritura ...\n");
+    if(verbose_mode)
+        printf("El archivo existe y tiene permisos de lectura y escritura ...\n");
 
     // signature
     if (img.fileheader.bfType != 0x4D42)
@@ -55,7 +57,8 @@ bool validar(char * fileName)
         return false;
     }
 
-    printf("Signature BMP válido ...\n");
+    if(verbose_mode)
+        printf("Signature BMP válido ...\n");
 
     // profundidad
     if (img.infoheader.biBitCount != 24)
@@ -64,7 +67,8 @@ bool validar(char * fileName)
         return false;
     }
 
-    printf("Profundidad de 24 bits confirmada ...\n");
+    if(verbose_mode)
+        printf("Profundidad de 24 bits confirmada ...\n");
 
     // compresion
     if (img.infoheader.biCompression != 0)
@@ -73,7 +77,8 @@ bool validar(char * fileName)
         return false;
     }
 
-    printf("Compresión: No comprimida\n");
+    if(verbose_mode)
+        printf("Compresión: No comprimida\n");
 
     // dimensiones minimas
     if (img.infoheader.biWidth < 1 || img.infoheader.biHeight < 1)
@@ -81,8 +86,9 @@ bool validar(char * fileName)
         printf("ERROR: Dimensiones mínimas incorrecta (deben ser mayores que 1x1)\n");
         return false;
     }
-
-    printf("Dimensiones: %d x %d pixeles (válida)\n", img.infoheader.biWidth, img.infoheader.biHeight);
+    
+    if(verbose_mode)
+        printf("Dimensiones: %d x %d pixeles (válida)\n", img.infoheader.biWidth, img.infoheader.biHeight);
 
     return true;
 }

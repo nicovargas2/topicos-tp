@@ -370,6 +370,9 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
             break;
         case 15:
             printf("Aplicando filtro --recortar=%s\n", indices_a_procesar[i].parametro);
+            resultado = recortar(archivos_bmp[0], atoi(indices_a_procesar[i].parametro));
+            if (resultado != 0)
+                printf("ERROR: codigo %d\n", resultado);
             break;
         case 16:
             printf("Aplicando filtro --achicar=%s\n", indices_a_procesar[i].parametro);

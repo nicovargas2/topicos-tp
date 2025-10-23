@@ -403,8 +403,10 @@ int aumentar_contraste(char *fileName, int factor)
 
 int reducir_contraste(char *fileName, int factor)
 {
+    char nombre_filtro[] = "reducir-contraste";
+
     if (verbose_mode)
-        printf("[INFO] Aplicando filtro: reducir-contraste\n");
+        printf("[INFO] Aplicando filtro: %s\n", nombre_filtro);
 
     char *nombre_archivo_procesado;
 
@@ -483,7 +485,7 @@ int reducir_contraste(char *fileName, int factor)
         }
     }
 
-    generar_nombre_archivo(&img, "reducir-contraste", &nombre_archivo_procesado);
+    generar_nombre_archivo(&img, nombre_filtro, &nombre_archivo_procesado);
 
     if (guardar_archivo_bmp(nombre_archivo_procesado, &img, data, dataSize) != 0)
     {
@@ -497,7 +499,7 @@ int reducir_contraste(char *fileName, int factor)
     if (verbose_mode)
     {
         printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
-        printf("[INFO] Filtro reducir-contraste completado exitosamente\n");
+        printf("[INFO] Filtro %s completado exitosamente\n", nombre_filtro);
     }
 
     free(data);
@@ -507,9 +509,137 @@ int reducir_contraste(char *fileName, int factor)
 
 int recortar(char *fileName, int factor)
 {
-    // pendiente
+    char nombre_filtro[] = "recortar";
+
+    if (verbose_mode)
+        printf("[INFO] Aplicando filtro: %s\n", nombre_filtro);
+
+    char *nombre_archivo_procesado;
+
+    FILE *pf = fopen(fileName, "rb");
+    if (!pf)
+    {
+        return ERROR_DE_MEMORIA;
+    }
+
+    BMP img;
+    img.fileName = malloc(strlen(fileName) + 1);
+    if (img.fileName == NULL)
+    {
+        fclose(pf);
+        return ERROR_DE_MEMORIA;
+    }
+    strcpy(img.fileName, fileName);
+    fread(&img.fileheader, sizeof(BITMAPFILEHEADER), 1, pf);
+    fread(&img.infoheader, sizeof(BITMAPINFOHEADER), 1, pf);
+
+    int width = img.infoheader.biWidth;
+    int height = img.infoheader.biHeight;
+    int bpp = img.infoheader.biBitCount;
+
+    int abs_height = (height > 0) ? height : -height;
+    int bottom_up = (height > 0) ? 1 : 0;
+    int rowSize = row_bytes(width, bpp);
+
+    size_t dataSize = (size_t)rowSize * (size_t)abs_height;
+    uint8_t *data = malloc(dataSize);
+
+    if (!data)
+    {
+        free(img.fileName);
+        fclose(pf);
+        return ERROR_DE_MEMORIA;
+    }
+
+    // Ir al offset de los bits y leer
+    if (fseek(pf, img.fileheader.bfOffBits, SEEK_SET) != 0)
+    {
+        fclose(pf);
+        free(data);
+        free(img.fileName);
+        return ERROR_DE_ARCHIVO;
+    }
+
+    if (fread(data, 1, dataSize, pf) != dataSize)
+    {
+        fclose(pf);
+        free(data);
+        free(img.fileName);
+        return ERROR_DE_ARCHIVO;
+    }
+
+    fclose(pf);
+
+    // Recortar horizontalmente según el porcentaje en factor
+    if (factor <= 0)
+    {
+        // nothing to do, avoid division by zero / negative
+    }
+    else
+    {
+        int newWidth = (width * factor) / 100;
+        if (newWidth < 1)
+            newWidth = 1;
+
+        int bytesPerPixel = bpp / 8;
+        int newRowSize = row_bytes(newWidth, bpp);
+        size_t newDataSize = (size_t)newRowSize * (size_t)abs_height;
+
+        uint8_t *newData = malloc(newDataSize);
+        if (!newData)
+        {
+            free(data);
+            free(img.fileName);
+            return ERROR_DE_MEMORIA;
+        }
+
+        // Copiar sólo los primeros newWidth píxeles de cada fila y llenar padding si hace falta
+        for (int y = 0; y < abs_height; y++)
+        {
+            int srcRowIndex = bottom_up ? (abs_height - 1 - y) : y;
+            uint8_t *srcRow = data + (size_t)srcRowIndex * rowSize;
+
+            int dstRowIndex = srcRowIndex;
+            uint8_t *dstRow = newData + (size_t)dstRowIndex * newRowSize;
+
+            size_t bytesToCopy = (size_t)newWidth * (size_t)bytesPerPixel;
+            memcpy(dstRow, srcRow, bytesToCopy);
+
+            if ((size_t)newRowSize > bytesToCopy)
+                memset(dstRow + bytesToCopy, 0, newRowSize - bytesToCopy);
+        }
+
+        // Actualizar estructuras y reemplazar buffer viejo
+        free(data);
+        data = newData;
+        dataSize = newDataSize;
+        img.infoheader.biWidth = newWidth;
+        img.infoheader.biSizeImage = (uint32_t)dataSize;
+        img.fileheader.bfSize = img.fileheader.bfOffBits + img.infoheader.biSizeImage;
+    }
+
+    generar_nombre_archivo(&img, nombre_filtro, &nombre_archivo_procesado);
+
+    if (guardar_archivo_bmp(nombre_archivo_procesado, &img, data, dataSize) != 0)
+    {
+        if (verbose_mode)
+            printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
+
+        free(data);
+        free(img.fileName);
+        return ERROR_DE_ARCHIVO;
+    }
+    if (verbose_mode)
+    {
+        printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
+        printf("[INFO] Filtro %s completado exitosamente\n", nombre_filtro);
+    }
+
+    free(data);
+    free(img.fileName);
     return 0;
 }
+
 int achicar(char *fileName, int factor)
 {
     // pendiente

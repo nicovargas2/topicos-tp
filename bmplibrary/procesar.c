@@ -306,6 +306,9 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
 
     for (int i = 0; i < count_indices; i++)
     {
+
+        int factor = atoi(indices_a_procesar[i].parametro);
+
         switch (indices_a_procesar[i].indice)
         {
         case 0:
@@ -321,9 +324,15 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
             break;
         case 2:
             printf("Aplicando filtro --espejo-horizontal\n");
+            resultado = espejar_horizontal(archivos_bmp[0]);
+            if(resultado != 0)
+                printf("ERROR: codigo %d\n",resultado);
             break;
         case 3:
             printf("Aplicando filtro --espejo-vertical\n");
+            resultado = espejar_vertical(archivos_bmp[0]);
+            if(resultado != 0)
+                printf("ERROR: codigo %d\n",resultado);
             break;
         case 4:
             printf("Aplicando filtro --rotar-derecha\n");
@@ -345,9 +354,12 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
             printf("Aplicando filtro --info\n");
             break;
         case 10:
-            printf("Aplicando filtro --aumentar-contraste=%s\n", indices_a_procesar[i].parametro);
+            printf("Aplicando filtro --aumentar-contraste=%d\n", factor);
             //así se llama la función
             //aumentar_contraste(archivos_bmp, cont_archivos_bmp, indices_a_procesar[i].parametro);
+            resultado = aumentar_contraste(archivos_bmp[0],factor);
+            if(resultado != 0)
+                printf("ERROR: codigo %d\n",resultado);
             break;
         case 11:
             printf("Aplicando filtro --reducir-contraste=%s\n", indices_a_procesar[i].parametro);

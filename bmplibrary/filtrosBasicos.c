@@ -1,5 +1,4 @@
 #include "filtrosBasicos.h"
-#include "bmp.h"
 
 int negativo(char *fileName)
 {

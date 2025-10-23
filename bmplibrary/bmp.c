@@ -54,13 +54,13 @@ int guardar_archivo_bmp(const char *nombre_archivo, const BMP *bmp, uint8_t *dat
     if (fseek(pf, bmp->fileheader.bfOffBits, SEEK_SET) != 0)
     {
         fclose(pf);
-        return 1;
+        return ERROR_DE_ARCHIVO;
     }
 
     if (fwrite(data, 1, dataSize, pf) != dataSize)
     {
         fclose(pf);
-        return 1;
+        return ERROR_DE_ARCHIVO;
     }
 
     fclose(pf);

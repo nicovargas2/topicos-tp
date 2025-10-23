@@ -15,7 +15,7 @@
 #define FORMATO_BMP_INVALIDO 4
 
 
-void negativo(BMP *img);
+int negativo(char * fileName);
 int escala_de_grises(char * fileName);
 int espejar_horizontal(char * fileName);
 int espejar_vertical(char * fileName);

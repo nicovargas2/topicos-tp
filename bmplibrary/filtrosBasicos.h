@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include <stdbool.h>
 #include "bmp.h"
 
 #define EXITO 0
@@ -14,10 +15,10 @@
 #define FORMATO_BMP_INVALIDO 4
 
 
-void negativo(BMP *img);
+int negativo(char * fileName);
 int escala_de_grises(char * fileName);
-void espejar_horizontal(BMP *img);
-void espejar_vertical(BMP *img);
+int espejar_horizontal(char * fileName);
+int espejar_vertical(char * fileName);
 
 
 #endif // FILTROSBASICOS_H_INCLUDED

@@ -7,6 +7,7 @@
 #include "bmp.h"
 #include "filtrosBasicos.h"
 #include "filtrosConParam.h"
+#include "rotaciones.h"
 
 void liberar_memoria_filtros(Filtro *filtros_a_aplicar, const int cont_filtros_validos);
 void liberar_memoria_archivos_bmp(char *archivos_bmp[], const int cont_archivos_bmp);
@@ -160,7 +161,7 @@ int procesar_imagen(int argc, char *argv[])
     }
 
     // Mostrar resultados
-    printf("=== RESULTADO DEL ANÁLISIS ===\n\n");
+    printf("\n\n=== RESULTADO DEL ANÁLISIS ===\n\n");
 
     mostrar_filtros_validos(filtros_a_aplicar, cont_filtros_validos);
 
@@ -320,9 +321,15 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
             break;
         case 4:
             printf("Aplicando filtro --rotar-derecha\n");
+            resultado = rotar_derecha(archivos_bmp[0]);
+            if (resultado != 0)
+                printf("ERROR: codigo %d\n", resultado);
             break;
         case 5:
             printf("Aplicando filtro --rotar-izquierda\n");
+            resultado = rotar_izquierda(archivos_bmp[0]);
+            if (resultado != 0)
+                printf("ERROR: codigo %d\n", resultado);
             break;
         case 6:
             printf("Aplicando filtro --concatenar-horizontal\n");

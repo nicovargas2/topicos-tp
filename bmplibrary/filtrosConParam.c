@@ -39,6 +39,7 @@ int tonalidad_azul(char *fileName, int factor)
 
     if (!data)
     {
+        free(img.fileName);
         fclose(pf);
         return ERROR_DE_MEMORIA;
     }
@@ -48,6 +49,7 @@ int tonalidad_azul(char *fileName, int factor)
     {
         fclose(pf);
         free(data);
+        free(img.fileName);
         return ERROR_DE_ARCHIVO;
     }
 
@@ -55,6 +57,7 @@ int tonalidad_azul(char *fileName, int factor)
     {
         fclose(pf);
         free(data);
+        free(img.fileName);
         return ERROR_DE_ARCHIVO;
     }
 
@@ -77,8 +80,21 @@ int tonalidad_azul(char *fileName, int factor)
 
     generar_nombre_archivo(&img, "tonalidad-azul", &nombre_archivo_procesado);
 
-    guardar_archivo_bmp(nombre_archivo_procesado, &img, data, dataSize);
+    if (guardar_archivo_bmp(nombre_archivo_procesado, &img, data, dataSize) != 0)
+    {
+        if (verbose_mode)
+            printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
 
+        free(data);
+        free(img.fileName);
+        return ERROR_DE_ARCHIVO;
+    }
+
+    if (verbose_mode)
+    {
+        printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
+        printf("[INFO] Filtro tonalidad-azul completado exitosamente\n");
+    }
     free(data);
     free(img.fileName);
     return EXITO;
@@ -122,6 +138,7 @@ int tonalidad_verde(char *fileName, int factor)
 
     if (!data)
     {
+        free(img.fileName);
         fclose(pf);
         return ERROR_DE_MEMORIA;
     }
@@ -131,6 +148,7 @@ int tonalidad_verde(char *fileName, int factor)
     {
         fclose(pf);
         free(data);
+        free(img.fileName);
         return ERROR_DE_ARCHIVO;
     }
 
@@ -138,6 +156,7 @@ int tonalidad_verde(char *fileName, int factor)
     {
         fclose(pf);
         free(data);
+        free(img.fileName);
         return ERROR_DE_ARCHIVO;
     }
 
@@ -156,16 +175,29 @@ int tonalidad_verde(char *fileName, int factor)
                 verde = 255;
             pixel[1] = (uint8_t)verde;
         }
-    }// fin del filtro
+    } // fin del filtro
 
     generar_nombre_archivo(&img, "tonalidad-verde", &nombre_archivo_procesado);
 
-    guardar_archivo_bmp(nombre_archivo_procesado, &img, data, dataSize);
+    if (guardar_archivo_bmp(nombre_archivo_procesado, &img, data, dataSize) != 0)
+    {
+        if (verbose_mode)
+            printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
+
+        free(data);
+        free(img.fileName);
+        return ERROR_DE_ARCHIVO;
+    }
+
+    if (verbose_mode)
+    {
+        printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
+        printf("[INFO] Filtro tonalidad-verde completado exitosamente\n");
+    }
 
     free(data);
     free(img.fileName);
     return EXITO;
-
 }
 
 // El factor es un porcentaje a aplicar al canal rojo
@@ -206,6 +238,7 @@ int tonalidad_roja(char *fileName, int factor)
 
     if (!data)
     {
+        free(img.fileName);
         fclose(pf);
         return ERROR_DE_MEMORIA;
     }
@@ -215,6 +248,7 @@ int tonalidad_roja(char *fileName, int factor)
     {
         fclose(pf);
         free(data);
+        free(img.fileName);
         return ERROR_DE_ARCHIVO;
     }
 
@@ -222,6 +256,7 @@ int tonalidad_roja(char *fileName, int factor)
     {
         fclose(pf);
         free(data);
+        free(img.fileName);
         return ERROR_DE_ARCHIVO;
     }
 
@@ -244,21 +279,31 @@ int tonalidad_roja(char *fileName, int factor)
 
     generar_nombre_archivo(&img, "tonalidad-roja", &nombre_archivo_procesado);
 
-    guardar_archivo_bmp(nombre_archivo_procesado, &img, data, dataSize);
+    if (guardar_archivo_bmp(nombre_archivo_procesado, &img, data, dataSize) != 0)
+    {
+        if (verbose_mode)
+            printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
+
+        free(data);
+        free(img.fileName);
+        return ERROR_DE_ARCHIVO;
+    }
+    if (verbose_mode)
+    {
+        printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
+        printf("[INFO] Filtro tonalidad-roja completado exitosamente\n");
+    }
 
     free(data);
     free(img.fileName);
     return EXITO;
 }
 
-
-
 int aumentar_contraste(char *fileName, int factor)
 {
     if (verbose_mode)
         printf("[INFO] Aplicando filtro: aumentar-contraste\n");
-
-    float factorBGR = (factor / 100) * 255;
+    char *nombre_archivo_procesado;
 
     FILE *pf = fopen(fileName, "rb");
     if (!pf)
@@ -267,6 +312,13 @@ int aumentar_contraste(char *fileName, int factor)
     }
 
     BMP img;
+    img.fileName = malloc(strlen(fileName) + 1);
+    if (img.fileName == NULL)
+    {
+        fclose(pf);
+        return ERROR_DE_MEMORIA;
+    }
+    strcpy(img.fileName, fileName);
     fread(&img.fileheader, sizeof(BITMAPFILEHEADER), 1, pf);
     fread(&img.infoheader, sizeof(BITMAPINFOHEADER), 1, pf);
 
@@ -283,6 +335,7 @@ int aumentar_contraste(char *fileName, int factor)
 
     if (!data)
     {
+        free(img.fileName);
         fclose(pf);
         return ERROR_DE_MEMORIA;
     }
@@ -291,6 +344,7 @@ int aumentar_contraste(char *fileName, int factor)
     {
         fclose(pf);
         free(data);
+        free(img.fileName);
         return ERROR_DE_ARCHIVO;
     }
 
@@ -298,6 +352,7 @@ int aumentar_contraste(char *fileName, int factor)
     {
         fclose(pf);
         free(data);
+        free(img.fileName);
         return ERROR_DE_ARCHIVO;
     }
 
@@ -314,9 +369,9 @@ int aumentar_contraste(char *fileName, int factor)
             uint8_t g = pixel[1];
             uint8_t r = pixel[2];
 
-            int newR = r + factorBGR;
-            int newG = g + factorBGR;
-            int newB = b + factorBGR;
+            int newR = (int)(((r - 128) * factor) + 128);
+            int newG = (int)(((g - 128) * factor) + 128);
+            int newB = (int)(((b - 128) * factor) + 128);
 
             pixel[0] = (uint8_t)(newB < 0 ? 0 : (newB > 255 ? 255 : newB));
             pixel[1] = (uint8_t)(newG < 0 ? 0 : (newG > 255 ? 255 : newG));
@@ -324,33 +379,34 @@ int aumentar_contraste(char *fileName, int factor)
         }
     }
 
-    char *outputFileName = "GRUPO_MEMORIA_aumentar-contraste_imagen.bmp";
+    generar_nombre_archivo(&img, "aumentar-contraste", &nombre_archivo_procesado);
 
-    if (guardar_archivo_bmp(outputFileName, &img, data, dataSize)!=0)
+    if (guardar_archivo_bmp(nombre_archivo_procesado, &img, data, dataSize) != 0)
     {
         if (verbose_mode)
-            printf("[INFO] no se pudo guardar el archivo de salida: %s\n", outputFileName);
+            printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
 
         free(data);
+        free(img.fileName);
         return ERROR_DE_ARCHIVO;
     }
     if (verbose_mode)
-        printf("[INFO] Guardando resultado: %s\n", outputFileName);
-
-    if (verbose_mode)
+    {
+        printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
         printf("[INFO] Filtro aumentar-contraste completado exitosamente\n");
+    }
 
     free(data);
+    free(img.fileName);
     return 0;
 }
 
 int reducir_contraste(char *fileName, int factor)
 {
-
-    bool verbose = true;
-
-    if (verbose)
+    if (verbose_mode)
         printf("[INFO] Aplicando filtro: reducir-contraste\n");
+
+    char *nombre_archivo_procesado;
 
     FILE *pf = fopen(fileName, "rb");
     if (!pf)
@@ -359,6 +415,13 @@ int reducir_contraste(char *fileName, int factor)
     }
 
     BMP img;
+    img.fileName = malloc(strlen(fileName) + 1);
+    if (img.fileName == NULL)
+    {
+        fclose(pf);
+        return ERROR_DE_MEMORIA;
+    }
+    strcpy(img.fileName, fileName);
     fread(&img.fileheader, sizeof(BITMAPFILEHEADER), 1, pf);
     fread(&img.infoheader, sizeof(BITMAPINFOHEADER), 1, pf);
 
@@ -375,6 +438,7 @@ int reducir_contraste(char *fileName, int factor)
 
     if (!data)
     {
+        free(img.fileName);
         fclose(pf);
         return ERROR_DE_MEMORIA;
     }
@@ -384,6 +448,7 @@ int reducir_contraste(char *fileName, int factor)
     {
         fclose(pf);
         free(data);
+        free(img.fileName);
         return ERROR_DE_ARCHIVO;
     }
 
@@ -391,6 +456,7 @@ int reducir_contraste(char *fileName, int factor)
     {
         fclose(pf);
         free(data);
+        free(img.fileName);
         return ERROR_DE_ARCHIVO;
     }
 
@@ -417,33 +483,35 @@ int reducir_contraste(char *fileName, int factor)
         }
     }
 
-    char *outputFileName = "GRUPO_MEMORIA_reducir-contraste_imagen.bmp";
+    generar_nombre_archivo(&img, "reducir-contraste", &nombre_archivo_procesado);
 
-    if (guardar_archivo_bmp(outputFileName, &img, data, dataSize)!=0)
+    if (guardar_archivo_bmp(nombre_archivo_procesado, &img, data, dataSize) != 0)
     {
-        if (verbose)
-            printf("[INFO] no se pudo guardar el archivo de salida: %s\n", outputFileName);
+        if (verbose_mode)
+            printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
 
         free(data);
+        free(img.fileName);
         return ERROR_DE_ARCHIVO;
     }
-    if (verbose)
-        printf("[INFO] Guardando resultado: %s\n", outputFileName);
-
-    if (verbose)
+    if (verbose_mode)
+    {
+        printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
         printf("[INFO] Filtro reducir-contraste completado exitosamente\n");
+    }
 
     free(data);
+    free(img.fileName);
     return 0;
 }
 
 int recortar(char *fileName, int factor)
 {
-    //pendiente
+    // pendiente
     return 0;
 }
 int achicar(char *fileName, int factor)
 {
-    //pendiente
+    // pendiente
     return 0;
 }

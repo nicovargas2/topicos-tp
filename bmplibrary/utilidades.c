@@ -18,7 +18,7 @@ Padding por fila: 0 bytes
 void info(char *fileName)
 {
     if (verbose_mode)
-        printf("Mostrando info de %s...\n", fileName);
+        printf("[INFO] Mostrando info de %s...\n", fileName);
 
     FILE *pf = fopen(fileName, "rb");
     if (!pf)
@@ -32,9 +32,9 @@ void info(char *fileName)
     fread(&img.infoheader, sizeof(BITMAPINFOHEADER), 1, pf);
     fclose(pf);
 
-    printf("=== INFORMACIÓN DEL ARCHIVO BMP ===\n");
+    printf("\n=== INFORMACIÓN DEL ARCHIVO BMP ===\n");
 
-    printf("Archivo:  %s\n", img.fileName);
+    printf("Archivo:  %s\n", fileName);
     printf("Tamaño del archivo: %u bytes\n", img.fileheader.bfSize);
     printf("Dimensiones: %d x %d pixeles\n", img.infoheader.biWidth, img.infoheader.biHeight);
     printf("Profundidad de color: %d bits\n", img.infoheader.biBitCount);
@@ -44,10 +44,15 @@ void info(char *fileName)
 
     int padding = (4 - (img.infoheader.biWidth * (img.infoheader.biBitCount / 8)) % 4) % 4;
     printf("Padding por fila: %d bytes\n", padding);
+
+    printf("=== FIN INFORMACIÓN DEL ARCHIVO BMP ===\n");
+
 }
 
 bool validar(char *fileName)
 {
+    if (verbose_mode)
+        printf("\n[INFO] INICIO validacion\n");
 
     if (verbose_mode)
         printf("[INFO] Cargando archivo: %s ...\n", fileName);
@@ -66,7 +71,7 @@ bool validar(char *fileName)
     fclose(pf);
 
     if (verbose_mode)
-        printf("[INFO] Validando header BMP...\n", );
+        printf("[INFO] Validando header BMP...\n");
 
     // signature
     if (img.fileheader.bfType != 0x4D42)
@@ -107,6 +112,9 @@ bool validar(char *fileName)
 
     if (verbose_mode)
         printf("[INFO] Dimensiones: %d x %d pixeles (válida)\n", img.infoheader.biWidth, img.infoheader.biHeight);
+
+    if (verbose_mode)
+        printf("[INFO] FIN validacion\n\n");
 
     return true;
 }

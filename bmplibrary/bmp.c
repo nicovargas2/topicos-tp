@@ -43,6 +43,47 @@ void generar_nombre_archivo(BMP *bmp, const char *nombre_filtro, char **nombre_a
     free(nombre_base);
 }
 
+void generar_nombre_archivo_factor(BMP *bmp, const char *nombre_filtro, char **nombre_archivo_salida, int factor)
+{
+    const char *GRUPO = "MEMORIA";
+
+    // Extraer solo el nombre del archivo sin extensión
+    char *nombre_base = malloc(strlen(bmp->fileName) + 1);
+    if (!nombre_base)
+    {
+        return;
+    }
+
+    strcpy(nombre_base, bmp->fileName);
+
+    // Buscar el último punto para quitar la extensión .bmp
+    char *punto = strrchr(nombre_base, '.');
+    if (punto != NULL)
+    {
+        *punto = '\0'; // Cortar la cadena en el punto
+    }
+
+    int long_factor = factor >= 10 ? (factor == 100 ? 3 : 2) : 1;
+
+    // Calcular el tamaño necesario para el nombre completo
+    // GRUPO + "_" + nombre_filtro + "_" + nombre_base + ".bmp" + '\0'
+    size_t longitud_total = strlen(GRUPO) + 1 + strlen(nombre_filtro)+ 1  + long_factor + 1 + strlen(nombre_base) + 4 + 1;
+
+    // Reservar memoria para el nombre del archivo de salida
+    *nombre_archivo_salida = malloc(longitud_total);
+    if (*nombre_archivo_salida == NULL)
+    {
+        printf("Error: No se pudo reservar memoria para el nombre del archivo.\n");
+        free(nombre_base);
+        return;
+    }
+
+    // Construir el nombre: GRUPO_filtro_archivo.bmp
+    snprintf(*nombre_archivo_salida, longitud_total, "%s_%s-%d_%s.bmp", GRUPO, nombre_filtro,factor, nombre_base);
+
+    free(nombre_base);
+}
+
 int cargar_archivo_bmp(const char *nombre_archivo, BMP *img)
 {
 
@@ -75,7 +116,7 @@ int cargar_archivo_bmp(const char *nombre_archivo, BMP *img)
     if (!img->data)
     {
         if (verbose_mode)
-            printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
+            printf("[INFO] Liberando memoria BMP: %s ...\n", img->fileName);
         free(img->fileName);
         fclose(pf);
         return ERROR_DE_MEMORIA;
@@ -85,7 +126,7 @@ int cargar_archivo_bmp(const char *nombre_archivo, BMP *img)
     {
         fclose(pf);
         if (verbose_mode)
-            printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
+            printf("[INFO] Liberando memoria BMP: %s ...\n", img->fileName);
         free(img->data);
         free(img->fileName);
         return ERROR_DE_ARCHIVO;
@@ -95,7 +136,7 @@ int cargar_archivo_bmp(const char *nombre_archivo, BMP *img)
     {
         fclose(pf);
         if (verbose_mode)
-            printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
+            printf("[INFO] Liberando memoria BMP: %s ...\n", img->fileName);
         free(img->data);
         free(img->fileName);
         return ERROR_DE_ARCHIVO;

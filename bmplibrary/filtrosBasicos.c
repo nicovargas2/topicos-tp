@@ -85,6 +85,8 @@ int negativo(char *fileName)
     {
         if (verbose_mode)
             printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
+        if (verbose_mode)
+            printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
 
         free(data);
         free(img.fileName);
@@ -96,6 +98,9 @@ int negativo(char *fileName)
         printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
         printf("[INFO] Filtro negativo completado exitosamente\n");
     }
+
+    if (verbose_mode)
+        printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
 
     free(data);
     free(img.fileName);
@@ -192,7 +197,8 @@ int escala_de_grises(char *fileName)
     {
         if (verbose_mode)
             printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
-
+        if (verbose_mode)
+            printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
         free(data);
         free(img.fileName);
         return ERROR_DE_ARCHIVO;
@@ -203,7 +209,8 @@ int escala_de_grises(char *fileName)
         printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
         printf("[INFO] Filtro escala-de-grises completado exitosamente\n");
     }
-
+    if (verbose_mode)
+        printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
     free(data);
     free(img.fileName);
     return 0;
@@ -294,7 +301,8 @@ int espejar_horizontal(char *fileName)
     {
         if (verbose_mode)
             printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
-
+        if (verbose_mode)
+            printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
         free(data);
         free(img.fileName);
         return ERROR_DE_ARCHIVO;
@@ -305,7 +313,8 @@ int espejar_horizontal(char *fileName)
         printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
         printf("[INFO] Filtro espejar-horizontal completado exitosamente\n");
     }
-    
+    if (verbose_mode)
+        printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
     free(data);
     free(img.fileName);
     return 0;
@@ -404,7 +413,8 @@ int espejar_vertical(char *fileName)
     {
         if (verbose_mode)
             printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
-
+        if (verbose_mode)
+            printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
         free(data);
         free(img.fileName);
         return ERROR_DE_ARCHIVO;
@@ -415,6 +425,8 @@ int espejar_vertical(char *fileName)
         printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
         printf("[INFO] Filtro espejar-vertical completado exitosamente\n");
     }
+    if (verbose_mode)
+        printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
     free(data);
     free(img.fileName);
     return 0;

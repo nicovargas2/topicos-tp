@@ -84,7 +84,8 @@ int tonalidad_azul(char *fileName, int factor)
     {
         if (verbose_mode)
             printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
-
+        if (verbose_mode)
+            printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
         free(data);
         free(img.fileName);
         return ERROR_DE_ARCHIVO;
@@ -95,6 +96,8 @@ int tonalidad_azul(char *fileName, int factor)
         printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
         printf("[INFO] Filtro tonalidad-azul completado exitosamente\n");
     }
+    if (verbose_mode)
+        printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
     free(data);
     free(img.fileName);
     return EXITO;
@@ -183,7 +186,8 @@ int tonalidad_verde(char *fileName, int factor)
     {
         if (verbose_mode)
             printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
-
+        if (verbose_mode)
+            printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
         free(data);
         free(img.fileName);
         return ERROR_DE_ARCHIVO;
@@ -194,7 +198,8 @@ int tonalidad_verde(char *fileName, int factor)
         printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
         printf("[INFO] Filtro tonalidad-verde completado exitosamente\n");
     }
-
+    if (verbose_mode)
+        printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
     free(data);
     free(img.fileName);
     return EXITO;
@@ -283,7 +288,8 @@ int tonalidad_roja(char *fileName, int factor)
     {
         if (verbose_mode)
             printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
-
+        if (verbose_mode)
+            printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
         free(data);
         free(img.fileName);
         return ERROR_DE_ARCHIVO;
@@ -293,7 +299,8 @@ int tonalidad_roja(char *fileName, int factor)
         printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
         printf("[INFO] Filtro tonalidad-roja completado exitosamente\n");
     }
-
+    if (verbose_mode)
+        printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
     free(data);
     free(img.fileName);
     return EXITO;
@@ -385,7 +392,8 @@ int aumentar_contraste(char *fileName, int factor)
     {
         if (verbose_mode)
             printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
-
+        if (verbose_mode)
+            printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
         free(data);
         free(img.fileName);
         return ERROR_DE_ARCHIVO;
@@ -395,7 +403,8 @@ int aumentar_contraste(char *fileName, int factor)
         printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
         printf("[INFO] Filtro aumentar-contraste completado exitosamente\n");
     }
-
+    if (verbose_mode)
+        printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
     free(data);
     free(img.fileName);
     return 0;
@@ -491,7 +500,8 @@ int reducir_contraste(char *fileName, int factor)
     {
         if (verbose_mode)
             printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
-
+        if (verbose_mode)
+            printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
         free(data);
         free(img.fileName);
         return ERROR_DE_ARCHIVO;
@@ -501,7 +511,8 @@ int reducir_contraste(char *fileName, int factor)
         printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
         printf("[INFO] Filtro %s completado exitosamente\n", nombre_filtro);
     }
-
+    if (verbose_mode)
+        printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
     free(data);
     free(img.fileName);
     return 0;
@@ -624,7 +635,8 @@ int recortar(char *fileName, int factor)
     {
         if (verbose_mode)
             printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
-
+        if (verbose_mode)
+            printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
         free(data);
         free(img.fileName);
         return ERROR_DE_ARCHIVO;
@@ -634,7 +646,8 @@ int recortar(char *fileName, int factor)
         printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
         printf("[INFO] Filtro %s completado exitosamente\n", nombre_filtro);
     }
-
+    if (verbose_mode)
+        printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
     free(data);
     free(img.fileName);
     return 0;
@@ -750,6 +763,8 @@ int achicar(char *fileName, int factor)
     {
         if (verbose_mode)
             printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
+        if (verbose_mode)
+            printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
         free(newData);
         free(data);
         free(img.fileName);
@@ -761,7 +776,8 @@ int achicar(char *fileName, int factor)
         printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
         printf("[INFO] Filtro %s completado exitosamente\n", nombre_filtro);
     }
-
+    if (verbose_mode)
+        printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
     free(newData);
     free(data);
     free(img.fileName);

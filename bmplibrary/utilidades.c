@@ -15,9 +15,9 @@ Tamaño de imagen: 230400 bytes
 Padding por fila: 0 bytes
 */
 
-void info(char * fileName)
+void info(char *fileName)
 {
-    if(verbose_mode)
+    if (verbose_mode)
         printf("Mostrando info de %s...\n", fileName);
 
     FILE *pf = fopen(fileName, "rb");
@@ -28,12 +28,12 @@ void info(char * fileName)
     }
 
     BMP img;
-    fread(&img.fileheader,sizeof(BITMAPFILEHEADER),1,pf);
-    fread(&img.infoheader,sizeof(BITMAPINFOHEADER),1,pf);
+    fread(&img.fileheader, sizeof(BITMAPFILEHEADER), 1, pf);
+    fread(&img.infoheader, sizeof(BITMAPINFOHEADER), 1, pf);
     fclose(pf);
 
     printf("=== INFORMACIÓN DEL ARCHIVO BMP ===\n");
-    
+
     printf("Archivo:  %s\n", img.fileName);
     printf("Tamaño del archivo: %u bytes\n", img.fileheader.bfSize);
     printf("Dimensiones: %d x %d pixeles\n", img.infoheader.biWidth, img.infoheader.biHeight);
@@ -46,65 +46,67 @@ void info(char * fileName)
     printf("Padding por fila: %d bytes\n", padding);
 }
 
-bool validar(char * fileName) {
-    if(verbose_mode)
-        printf("Validando %s...\n", fileName);
+bool validar(char *fileName)
+{
+
+    if (verbose_mode)
+        printf("[INFO] Cargando archivo: %s ...\n", fileName);
 
     // existe y permisos de lectura y escritura
     FILE *pf = fopen(fileName, "r+b");
     if (!pf)
     {
-        printf("ERROR: El archivo no existe ...\n");
+        printf("[INFO] ERROR: El archivo no existe ...\n");
         return false;
     }
 
     BMP img;
-    fread(&img.fileheader,sizeof(BITMAPFILEHEADER),1,pf);
-    fread(&img.infoheader,sizeof(BITMAPINFOHEADER),1,pf);
+    fread(&img.fileheader, sizeof(BITMAPFILEHEADER), 1, pf);
+    fread(&img.infoheader, sizeof(BITMAPINFOHEADER), 1, pf);
     fclose(pf);
 
-    if(verbose_mode)
-        printf("El archivo existe y tiene permisos de lectura y escritura ...\n");
+    if (verbose_mode)
+        printf("[INFO] Validando header BMP...\n", );
 
     // signature
     if (img.fileheader.bfType != 0x4D42)
     {
-        printf("ERROR: Signature BMP inválido ...\n");
+        printf("[INFO] ERROR: Signature BMP inválido ...\n");
         return false;
     }
 
-    if(verbose_mode)
-        printf("Signature BMP válido ...\n");
+    if (verbose_mode)
+        printf("[INFO] Signature BMP válido ...\n");
 
     // profundidad
     if (img.infoheader.biBitCount != 24)
     {
-        printf("ERROR: Profundidad de color incorrecta (%d bits, esperado 24 bits) ...\n", img.infoheader.biBitCount);
+        printf("[INFO] ERROR: Profundidad de color incorrecta (%d bits, esperado 24 bits) ...\n", img.infoheader.biBitCount);
         return false;
     }
 
-    if(verbose_mode)
-        printf("Profundidad de 24 bits confirmada ...\n");
+    if (verbose_mode)
+        printf("[INFO] Profundidad de 24 bits confirmada ...\n");
 
     // compresion
     if (img.infoheader.biCompression != 0)
     {
-        printf("ERROR: Compresión de archivo incorrecta (debe estar sin comprimir)\n");
+        printf("[INFO] ERROR: Compresión de archivo incorrecta (debe estar sin comprimir)\n");
         return false;
     }
 
-    if(verbose_mode)
-        printf("Compresión: No comprimida\n");
+    if (verbose_mode)
+        printf("[INFO] Compresión: No comprimida\n");
 
     // dimensiones minimas
     if (img.infoheader.biWidth < 1 || img.infoheader.biHeight < 1)
     {
-        printf("ERROR: Dimensiones mínimas incorrecta (deben ser mayores que 1x1)\n");
+        printf("[INFO]ERROR: Dimensiones mínimas incorrecta (deben ser mayores que 1x1)\n");
         return false;
     }
-    
-    if(verbose_mode)
-        printf("Dimensiones: %d x %d pixeles (válida)\n", img.infoheader.biWidth, img.infoheader.biHeight);
+
+    if (verbose_mode)
+        printf("[INFO] Dimensiones: %d x %d pixeles (válida)\n", img.infoheader.biWidth, img.infoheader.biHeight);
 
     return true;
 }

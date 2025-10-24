@@ -128,6 +128,8 @@ int rotar_izquierda(char *fileName)
         if (verbose_mode)
             printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
 
+        if (verbose_mode)
+            printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
         free(data);
         free(img.fileName);
         return ERROR_DE_ARCHIVO;
@@ -137,7 +139,8 @@ int rotar_izquierda(char *fileName)
 
     if (verbose_mode)
         printf("[INFO] Filtro rotar-izquierda completado exitosamente\n");
-
+    if (verbose_mode)
+        printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
     free(data);
     free(img.fileName);
     return 0;
@@ -264,7 +267,8 @@ int rotar_derecha(char *fileName)
     {
         if (verbose_mode)
             printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
-
+        if (verbose_mode)
+            printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
         free(data);
         free(img.fileName);
         return ERROR_DE_ARCHIVO;
@@ -275,7 +279,8 @@ int rotar_derecha(char *fileName)
     if (verbose_mode)
         printf("[INFO] Filtro rotar-derecha completado exitosamente\n");
 
-
+    if (verbose_mode)
+        printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
     free(data);
     free(img.fileName);
     return 0;

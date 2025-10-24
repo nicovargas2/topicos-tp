@@ -133,6 +133,17 @@ int procesar_imagen(int argc, char *argv[])
         }
     }
 
+    if (verbose_mode)
+    {
+        printf("[INFO] Iniciando bmpmanipuleitor...\n");
+        printf("[INFO] Argumentos detectados: ");
+        for (int i = 1; i < argc; i++)
+        {
+            printf("%s ", argv[i]);
+        }
+        printf("\n");
+    }
+
     if (cont_archivos_bmp == 0)
     {
         printf("No se proporcionaron archivos BMP para procesar.\n");
@@ -161,6 +172,9 @@ int procesar_imagen(int argc, char *argv[])
         liberar_memoria_archivos_bmp(archivos_bmp, cont_archivos_bmp);
         return resultado_procesamiento; // Propagar el error
     }
+
+    if (verbose_mode)
+            printf("[INFO] Proceso finalizado -  %d archivos generados ...\n", cont_filtros_validos);
 
     // Mostrar resultados
     printf("\n\n=== RESULTADO DEL ANÁLISIS ===\n\n");
@@ -267,6 +281,8 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
         char *parametro;
     } FiltroIndice;
 
+    BMP img1, img2;
+
     // Paso 2: Recorrer filtros_a_aplicar y crear array de índices a procesar
     FiltroIndice indices_a_procesar[cont_filtros_validos];
     int count_indices = 0;
@@ -285,9 +301,29 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
         }
     }
 
+
+    /*
+        if (cargar_archivo_bmp(archivos_bmp[0], &img1) != 0)
+        {
+            return ERROR_DE_ARCHIVO;
+        }
+    */
     if (!validar(archivos_bmp[0]))
     {
         return FORMATO_BMP_INVALIDO;
+    }
+    if (cont_archivos_bmp == 2)
+    {
+        /*
+        if (cargar_archivo_bmp(archivos_bmp[1], &img2) != 0)
+        {
+            return ERROR_DE_ARCHIVO;
+        }
+*/
+        if (!validar(archivos_bmp[1]))
+        {
+            return FORMATO_BMP_INVALIDO;
+        }
     }
 
     int resultado = 0;
@@ -335,13 +371,13 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
             break;
         case 6:
             printf("Aplicando filtro --concatenar-horizontal\n");
-            resultado = concatenar_horizontal(archivos_bmp[0],archivos_bmp[1]);
+            resultado = concatenar_horizontal(archivos_bmp[0], archivos_bmp[1]);
             if (resultado != 0)
                 printf("ERROR: codigo %d\n", resultado);
             break;
         case 7:
             printf("Aplicando filtro --concatenar-vertical\n");
-            resultado = concatenar_vertical(archivos_bmp[0],archivos_bmp[1]);
+            resultado = concatenar_vertical(archivos_bmp[0], archivos_bmp[1]);
             if (resultado != 0)
                 printf("ERROR: codigo %d\n", resultado);
             break;

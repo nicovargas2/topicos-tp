@@ -721,12 +721,14 @@ int achicar(char *fileName, int factor)
     for (int y = 0; y < newHeight; y++)
     {
         int py = (int)(y * yRatio);
-        uint8_t *newRow = newData + (size_t)y * newRowSize;
+        int newRowIndex = bottom_up ? (newHeight - 1 - y) : y;
+        uint8_t *newRow = newData + (size_t)newRowIndex * newRowSize;
+        int oldRowIndex = bottom_up ? (abs_height - 1 - py) : py;
 
         for (int x = 0; x < newWidth; x++)
         {
             int px = (int)(x * xRatio);
-            uint8_t *oldPixel = data + (bottom_up ? (abs_height - 1 - py) : py) * rowSize + px * (bpp / 8);
+            uint8_t *oldPixel = data + (size_t)oldRowIndex * rowSize + px * (bpp / 8);
             uint8_t *newPixel = newRow + x * (bpp / 8);
 
             // Copiar valores RGB

@@ -8,6 +8,8 @@
 #include "filtrosBasicos.h"
 #include "filtrosConParam.h"
 #include "rotaciones.h"
+#include "comodin.h"
+#include "concatenaciones.h"
 
 void liberar_memoria_filtros(Filtro *filtros_a_aplicar, const int cont_filtros_validos);
 void liberar_memoria_archivos_bmp(char *archivos_bmp[], const int cont_archivos_bmp);
@@ -333,16 +335,25 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
             break;
         case 6:
             printf("Aplicando filtro --concatenar-horizontal\n");
-
+            resultado = concatenar_horizontal(archivos_bmp[0],archivos_bmp[1]);
+            if (resultado != 0)
+                printf("ERROR: codigo %d\n", resultado);
             break;
         case 7:
             printf("Aplicando filtro --concatenar-vertical\n");
+            resultado = concatenar_vertical(archivos_bmp[0],archivos_bmp[1]);
+            if (resultado != 0)
+                printf("ERROR: codigo %d\n", resultado);
             break;
         case 8:
             printf("Aplicando filtro --comodin\n");
+            resultado = comodin(archivos_bmp[0]);
+            if (resultado != 0)
+                printf("ERROR: codigo %d\n", resultado);
             break;
         case 9:
             printf("Aplicando filtro --info\n");
+            info(archivos_bmp[0]);
             break;
         case 10:
             printf("Aplicando filtro --aumentar-contraste=%s\n", indices_a_procesar[i].parametro);
@@ -376,6 +387,9 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
             break;
         case 16:
             printf("Aplicando filtro --achicar=%s\n", indices_a_procesar[i].parametro);
+            resultado = achicar(archivos_bmp[0], atoi(indices_a_procesar[i].parametro));
+            if (resultado != 0)
+                printf("ERROR: codigo %d\n", resultado);
             break;
         case 17:
             printf("Aplicando filtro --validar\n");

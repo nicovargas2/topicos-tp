@@ -642,6 +642,126 @@ int recortar(char *fileName, int factor)
 
 int achicar(char *fileName, int factor)
 {
-    // pendiente
-    return 0;
+    char nombre_filtro[] = "achicar";
+
+    if (verbose_mode)
+        printf("[INFO] Aplicando filtro: %s\n", nombre_filtro);
+
+    char *nombre_archivo_procesado;
+
+    FILE *pf = fopen(fileName, "rb");
+    if (!pf)
+        return ERROR_DE_MEMORIA;
+
+    BMP img;
+    img.fileName = malloc(strlen(fileName) + 1);
+    if (img.fileName == NULL)
+    {
+        fclose(pf);
+        return ERROR_DE_MEMORIA;
+    }
+    strcpy(img.fileName, fileName);
+
+    fread(&img.fileheader, sizeof(BITMAPFILEHEADER), 1, pf);
+    fread(&img.infoheader, sizeof(BITMAPINFOHEADER), 1, pf);
+
+    int width = img.infoheader.biWidth;
+    int height = img.infoheader.biHeight;
+    int bpp = img.infoheader.biBitCount;
+
+    int abs_height = (height > 0) ? height : -height;
+    int bottom_up = (height > 0) ? 1 : 0;
+    int rowSize = row_bytes(width, bpp);
+
+    // Calcular nuevas dimensiones
+    int newWidth = (width * factor) / 100;
+    int newHeight = (abs_height * factor) / 100;
+
+    if (newWidth < 1)
+        newWidth = 1;
+    if (newHeight < 1)
+        newHeight = 1;
+
+    int newRowSize = row_bytes(newWidth, bpp);
+    size_t newDataSize = (size_t)newRowSize * (size_t)newHeight;
+
+    // Leer datos originales
+    size_t dataSize = (size_t)rowSize * (size_t)abs_height;
+    uint8_t *data = malloc(dataSize);
+    if (!data)
+    {
+        free(img.fileName);
+        fclose(pf);
+        return ERROR_DE_MEMORIA;
+    }
+
+    if (fseek(pf, img.fileheader.bfOffBits, SEEK_SET) != 0 ||
+        fread(data, 1, dataSize, pf) != dataSize)
+    {
+        free(data);
+        free(img.fileName);
+        fclose(pf);
+        return ERROR_DE_ARCHIVO;
+    }
+    fclose(pf);
+
+    // Crear buffer para imagen redimensionada
+    uint8_t *newData = malloc(newDataSize);
+    if (!newData)
+    {
+        free(data);
+        free(img.fileName);
+        return ERROR_DE_MEMORIA;
+    }
+
+    // Redimensionar imagen
+    float xRatio = width / (float)newWidth;
+    float yRatio = abs_height / (float)newHeight;
+
+    for (int y = 0; y < newHeight; y++)
+    {
+        int py = (int)(y * yRatio);
+        uint8_t *newRow = newData + (size_t)y * newRowSize;
+
+        for (int x = 0; x < newWidth; x++)
+        {
+            int px = (int)(x * xRatio);
+            uint8_t *oldPixel = data + (bottom_up ? (abs_height - 1 - py) : py) * rowSize + px * (bpp / 8);
+            uint8_t *newPixel = newRow + x * (bpp / 8);
+
+            // Copiar valores RGB
+            newPixel[0] = oldPixel[0]; // B
+            newPixel[1] = oldPixel[1]; // G
+            newPixel[2] = oldPixel[2]; // R
+        }
+    }
+
+    // Actualizar headers
+    img.infoheader.biWidth = newWidth;
+    img.infoheader.biHeight = height > 0 ? newHeight : -newHeight;
+    img.infoheader.biSizeImage = (uint32_t)newDataSize;
+    img.fileheader.bfSize = img.fileheader.bfOffBits + img.infoheader.biSizeImage;
+
+    generar_nombre_archivo(&img, nombre_filtro, &nombre_archivo_procesado);
+
+    if (guardar_archivo_bmp(nombre_archivo_procesado, &img, newData, newDataSize) != 0)
+    {
+        if (verbose_mode)
+            printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
+        free(newData);
+        free(data);
+        free(img.fileName);
+        return ERROR_DE_ARCHIVO;
+    }
+
+    if (verbose_mode)
+    {
+        printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
+        printf("[INFO] Filtro %s completado exitosamente\n", nombre_filtro);
+    }
+
+    free(newData);
+    free(data);
+    free(img.fileName);
+    return EXITO;
 }

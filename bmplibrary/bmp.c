@@ -42,9 +42,62 @@ void generar_nombre_archivo(BMP *bmp, const char *nombre_filtro, char **nombre_a
     free(nombre_base);
 }
 
+int cargar_archivo_bmp(const char *nombre_archivo, BMP *img){
 
+    FILE *pf = fopen(nombre_archivo, "rb");
+    if (!pf)
+        return ERROR_DE_MEMORIA;
 
-int cargar_archivo_bmp(const char *nombre_archivo, BMP *bmp)
+    img->fileName = malloc(strlen(nombre_archivo) + 1);
+    if (img->fileName == NULL)
+    {
+        fclose(pf);
+        return ERROR_DE_MEMORIA;
+    }
+    strcpy(img->fileName, nombre_archivo);
+
+    fread(&img->fileheader, sizeof(BITMAPFILEHEADER), 1, pf);
+    fread(&img->infoheader, sizeof(BITMAPINFOHEADER), 1, pf);
+
+    int width = img->infoheader.biWidth;
+    int height = img->infoheader.biHeight;
+    int bpp = img->infoheader.biBitCount;
+
+    img->abs_height = (height > 0) ? height : -height;
+    img->bottom_up = (height > 0) ? 1 : 0;
+    img->rowSize = row_bytes(width, bpp);
+
+    img->dataSize = (size_t)img->rowSize * (size_t)img->abs_height;
+    img->data = malloc(img->dataSize);
+
+    if (!img->data)
+    {
+        free(img->fileName);
+        fclose(pf);
+        return ERROR_DE_MEMORIA;
+    }
+
+    if (fseek(pf, img->fileheader.bfOffBits, SEEK_SET) != 0)
+    {
+        fclose(pf);
+        free(img->data);
+        free(img->fileName);
+        return ERROR_DE_ARCHIVO;
+    }
+
+    if (fread(img->data, 1, img->dataSize, pf) != img->dataSize)
+    {
+        fclose(pf);
+        free(img->data);
+        free(img->fileName);
+        return ERROR_DE_ARCHIVO;
+    }
+
+    fclose(pf);
+    return 0;
+}
+
+int cargar_archivo_bmp_old(const char *nombre_archivo, BMP *bmp)
 {
     // Implementación de carga de archivo BMP
     FILE *archivo = fopen(nombre_archivo, "rb");
@@ -108,10 +161,11 @@ int guardar_archivo_bmp(const char *nombre_archivo, const BMP *bmp, uint8_t *dat
     return 0;
 }
 
-void liberar_memoria_bmp(BMP *bmp)
+void free_bmp(BMP *bmp)
 {
     if (bmp != NULL)
     {
+        free(bmp->data);
         free(bmp->fileName);
         free(bmp);
     }

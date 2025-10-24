@@ -15,22 +15,38 @@ Tamaño de imagen: 230400 bytes
 Padding por fila: 0 bytes
 */
 
-void info(BMP *img)
+void info(char * fileName)
 {
-    printf("Archivo:  %s\n", img->fileName);
-    printf("Tamaño del archivo: %u bytes\n", img->fileheader.bfSize);
-    printf("Dimensiones: %d x %d pixeles\n", img->infoheader.biWidth, img->infoheader.biHeight);
-    printf("Profundidad de color: %d bits\n", img->infoheader.biBitCount);
-    printf("Compresión: %s\n", (img->infoheader.biCompression == 0) ? "No comprimido" : "Comprimido");
-    printf("Offset de datos: %u bytes\n", img->fileheader.bfOffBits);
-    printf("Tamaño de imagen: %u bytes\n", img->infoheader.biSizeImage);
+    if(verbose_mode)
+        printf("Mostrando info de %s...\n", fileName);
 
-    int padding = (4 - (img->infoheader.biWidth * (img->infoheader.biBitCount / 8)) % 4) % 4;
+    FILE *pf = fopen(fileName, "rb");
+    if (!pf)
+    {
+        printf("ERROR: No se pudo abrir el archivo ...\n");
+        return;
+    }
+
+    BMP img;
+    fread(&img.fileheader,sizeof(BITMAPFILEHEADER),1,pf);
+    fread(&img.infoheader,sizeof(BITMAPINFOHEADER),1,pf);
+    fclose(pf);
+
+    printf("=== INFORMACIÓN DEL ARCHIVO BMP ===\n");
+    
+    printf("Archivo:  %s\n", img.fileName);
+    printf("Tamaño del archivo: %u bytes\n", img.fileheader.bfSize);
+    printf("Dimensiones: %d x %d pixeles\n", img.infoheader.biWidth, img.infoheader.biHeight);
+    printf("Profundidad de color: %d bits\n", img.infoheader.biBitCount);
+    printf("Compresión: %s\n", (img.infoheader.biCompression == 0) ? "No comprimido" : "Comprimido");
+    printf("Offset de datos: %u bytes\n", img.fileheader.bfOffBits);
+    printf("Tamaño de imagen: %u bytes\n", img.infoheader.biSizeImage);
+
+    int padding = (4 - (img.infoheader.biWidth * (img.infoheader.biBitCount / 8)) % 4) % 4;
     printf("Padding por fila: %d bytes\n", padding);
 }
 
-bool validar(char * fileName)
-{
+bool validar(char * fileName) {
     if(verbose_mode)
         printf("Validando %s...\n", fileName);
 

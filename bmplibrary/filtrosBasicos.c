@@ -42,6 +42,7 @@ int negativo(char *fileName)
 
     if (!data)
     {
+        free(img.fileName);
         fclose(pf);
         return ERROR_DE_MEMORIA;
     }
@@ -50,6 +51,7 @@ int negativo(char *fileName)
     {
         fclose(pf);
         free(data);
+        free(img.fileName);
         return ERROR_DE_ARCHIVO;
     }
 
@@ -57,6 +59,7 @@ int negativo(char *fileName)
     {
         fclose(pf);
         free(data);
+        free(img.fileName);
         return ERROR_DE_ARCHIVO;
     }
 
@@ -82,15 +85,22 @@ int negativo(char *fileName)
     {
         if (verbose_mode)
             printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
+        if (verbose_mode)
+            printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
 
         free(data);
+        free(img.fileName);
         return ERROR_DE_ARCHIVO;
     }
-    if (verbose_mode)
-        printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
 
     if (verbose_mode)
+    {
+        printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
         printf("[INFO] Filtro negativo completado exitosamente\n");
+    }
+
+    if (verbose_mode)
+        printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
 
     free(data);
     free(img.fileName);
@@ -138,6 +148,7 @@ int escala_de_grises(char *fileName)
 
     if (!data)
     {
+        free(img.fileName);
         fclose(pf);
         return ERROR_DE_MEMORIA;
     }
@@ -146,6 +157,7 @@ int escala_de_grises(char *fileName)
     {
         fclose(pf);
         free(data);
+        free(img.fileName);
         return ERROR_DE_ARCHIVO;
     }
 
@@ -153,6 +165,7 @@ int escala_de_grises(char *fileName)
     {
         fclose(pf);
         free(data);
+        free(img.fileName);
         return ERROR_DE_ARCHIVO;
     }
 
@@ -184,16 +197,20 @@ int escala_de_grises(char *fileName)
     {
         if (verbose_mode)
             printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
-
+        if (verbose_mode)
+            printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
         free(data);
+        free(img.fileName);
         return ERROR_DE_ARCHIVO;
     }
+
     if (verbose_mode)
+    {
         printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
-
-    if (verbose_mode)
         printf("[INFO] Filtro escala-de-grises completado exitosamente\n");
-
+    }
+    if (verbose_mode)
+        printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
     free(data);
     free(img.fileName);
     return 0;
@@ -213,6 +230,13 @@ int espejar_horizontal(char *fileName)
     }
 
     BMP img;
+    img.fileName = malloc(strlen(fileName) + 1);
+    if (img.fileName == NULL)
+    {
+        fclose(pf);
+        return ERROR_DE_MEMORIA;
+    }
+    strcpy(img.fileName, fileName);
     fread(&img.fileheader, sizeof(BITMAPFILEHEADER), 1, pf);
     fread(&img.infoheader, sizeof(BITMAPINFOHEADER), 1, pf);
 
@@ -229,6 +253,7 @@ int espejar_horizontal(char *fileName)
 
     if (!data)
     {
+        free(img.fileName);
         fclose(pf);
         return ERROR_DE_MEMORIA;
     }
@@ -237,6 +262,7 @@ int espejar_horizontal(char *fileName)
     {
         fclose(pf);
         free(data);
+        free(img.fileName);
         return ERROR_DE_ARCHIVO;
     }
 
@@ -244,6 +270,7 @@ int espejar_horizontal(char *fileName)
     {
         fclose(pf);
         free(data);
+        free(img.fileName);
         return ERROR_DE_ARCHIVO;
     }
 
@@ -274,17 +301,22 @@ int espejar_horizontal(char *fileName)
     {
         if (verbose_mode)
             printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
-
+        if (verbose_mode)
+            printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
         free(data);
+        free(img.fileName);
         return ERROR_DE_ARCHIVO;
     }
+
     if (verbose_mode)
+    {
         printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
-
-    if (verbose_mode)
         printf("[INFO] Filtro espejar-horizontal completado exitosamente\n");
-
+    }
+    if (verbose_mode)
+        printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
     free(data);
+    free(img.fileName);
     return 0;
 }
 
@@ -304,6 +336,13 @@ int espejar_vertical(char *fileName)
     }
 
     BMP img;
+    img.fileName = malloc(strlen(fileName) + 1);
+    if (img.fileName == NULL)
+    {
+        fclose(pf);
+        return ERROR_DE_MEMORIA;
+    }
+    strcpy(img.fileName, fileName);
     fread(&img.fileheader, sizeof(BITMAPFILEHEADER), 1, pf);
     fread(&img.infoheader, sizeof(BITMAPINFOHEADER), 1, pf);
 
@@ -320,6 +359,7 @@ int espejar_vertical(char *fileName)
 
     if (!data)
     {
+        free(img.fileName);
         fclose(pf);
         return ERROR_DE_MEMORIA;
     }
@@ -328,6 +368,7 @@ int espejar_vertical(char *fileName)
     {
         fclose(pf);
         free(data);
+        free(img.fileName);
         return ERROR_DE_ARCHIVO;
     }
 
@@ -335,6 +376,7 @@ int espejar_vertical(char *fileName)
     {
         fclose(pf);
         free(data);
+        free(img.fileName);
         return ERROR_DE_ARCHIVO;
     }
 
@@ -346,6 +388,7 @@ int espejar_vertical(char *fileName)
     if (!tempRow)
     {
         free(data);
+        free(img.fileName);
         return ERROR_DE_MEMORIA;
     }
 
@@ -370,16 +413,21 @@ int espejar_vertical(char *fileName)
     {
         if (verbose_mode)
             printf("[INFO] no se pudo guardar el archivo de salida: %s\n", nombre_archivo_procesado);
-
+        if (verbose_mode)
+            printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
         free(data);
+        free(img.fileName);
         return ERROR_DE_ARCHIVO;
     }
+
     if (verbose_mode)
+    {
         printf("[INFO] Guardando resultado: %s\n", nombre_archivo_procesado);
-
-    if (verbose_mode)
         printf("[INFO] Filtro espejar-vertical completado exitosamente\n");
-
+    }
+    if (verbose_mode)
+        printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
     free(data);
+    free(img.fileName);
     return 0;
 }

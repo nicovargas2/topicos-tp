@@ -8,6 +8,8 @@
 #include "filtrosBasicos.h"
 #include "filtrosConParam.h"
 #include "rotaciones.h"
+#include "comodin.h"
+#include "concatenaciones.h"
 
 void liberar_memoria_filtros(Filtro *filtros_a_aplicar, const int cont_filtros_validos);
 void liberar_memoria_archivos_bmp(char *archivos_bmp[], const int cont_archivos_bmp);
@@ -131,6 +133,17 @@ int procesar_imagen(int argc, char *argv[])
         }
     }
 
+    if (verbose_mode)
+    {
+        printf("[INFO] Iniciando bmpmanipuleitor...\n");
+        printf("[INFO] Argumentos detectados: ");
+        for (int i = 1; i < argc; i++)
+        {
+            printf("%s ", argv[i]);
+        }
+        printf("\n");
+    }
+
     if (cont_archivos_bmp == 0)
     {
         printf("No se proporcionaron archivos BMP para procesar.\n");
@@ -159,6 +172,9 @@ int procesar_imagen(int argc, char *argv[])
         liberar_memoria_archivos_bmp(archivos_bmp, cont_archivos_bmp);
         return resultado_procesamiento; // Propagar el error
     }
+
+    if (verbose_mode)
+            printf("[INFO] Proceso finalizado -  %d archivos generados ...\n", cont_filtros_validos);
 
     // Mostrar resultados
     printf("\n\n=== RESULTADO DEL ANÁLISIS ===\n\n");
@@ -265,6 +281,8 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
         char *parametro;
     } FiltroIndice;
 
+    BMP img1, img2;
+
     // Paso 2: Recorrer filtros_a_aplicar y crear array de índices a procesar
     FiltroIndice indices_a_procesar[cont_filtros_validos];
     int count_indices = 0;
@@ -283,9 +301,29 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
         }
     }
 
+
+    /*
+        if (cargar_archivo_bmp(archivos_bmp[0], &img1) != 0)
+        {
+            return ERROR_DE_ARCHIVO;
+        }
+    */
     if (!validar(archivos_bmp[0]))
     {
         return FORMATO_BMP_INVALIDO;
+    }
+    if (cont_archivos_bmp == 2)
+    {
+        /*
+        if (cargar_archivo_bmp(archivos_bmp[1], &img2) != 0)
+        {
+            return ERROR_DE_ARCHIVO;
+        }
+*/
+        if (!validar(archivos_bmp[1]))
+        {
+            return FORMATO_BMP_INVALIDO;
+        }
     }
 
     int resultado = 0;
@@ -333,16 +371,25 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
             break;
         case 6:
             printf("Aplicando filtro --concatenar-horizontal\n");
-
+            resultado = concatenar_horizontal(archivos_bmp[0], archivos_bmp[1]);
+            if (resultado != 0)
+                printf("ERROR: codigo %d\n", resultado);
             break;
         case 7:
             printf("Aplicando filtro --concatenar-vertical\n");
+            resultado = concatenar_vertical(archivos_bmp[0], archivos_bmp[1]);
+            if (resultado != 0)
+                printf("ERROR: codigo %d\n", resultado);
             break;
         case 8:
             printf("Aplicando filtro --comodin\n");
+            resultado = comodin(archivos_bmp[0]);
+            if (resultado != 0)
+                printf("ERROR: codigo %d\n", resultado);
             break;
         case 9:
             printf("Aplicando filtro --info\n");
+            info(archivos_bmp[0]);
             break;
         case 10:
             printf("Aplicando filtro --aumentar-contraste=%s\n", indices_a_procesar[i].parametro);
@@ -370,9 +417,15 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
             break;
         case 15:
             printf("Aplicando filtro --recortar=%s\n", indices_a_procesar[i].parametro);
+            resultado = recortar(archivos_bmp[0], atoi(indices_a_procesar[i].parametro));
+            if (resultado != 0)
+                printf("ERROR: codigo %d\n", resultado);
             break;
         case 16:
             printf("Aplicando filtro --achicar=%s\n", indices_a_procesar[i].parametro);
+            resultado = achicar(archivos_bmp[0], atoi(indices_a_procesar[i].parametro));
+            if (resultado != 0)
+                printf("ERROR: codigo %d\n", resultado);
             break;
         case 17:
             printf("Aplicando filtro --validar\n");

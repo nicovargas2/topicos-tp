@@ -4,42 +4,108 @@
 #include "bmp.h"
 #include "procesar.h"
 
-
 void generar_nombre_archivo(BMP *bmp, const char *nombre_filtro, char **nombre_archivo_salida)
 {
     const char *GRUPO = "MEMORIA";
-    
+
     // Extraer solo el nombre del archivo sin extensión
     char *nombre_base = malloc(strlen(bmp->fileName) + 1);
+    if (!nombre_base)
+    {
+        return;
+    }
+
     strcpy(nombre_base, bmp->fileName);
-    
+
     // Buscar el último punto para quitar la extensión .bmp
     char *punto = strrchr(nombre_base, '.');
-    if (punto != NULL) {
+    if (punto != NULL)
+    {
         *punto = '\0'; // Cortar la cadena en el punto
     }
-    
+
     // Calcular el tamaño necesario para el nombre completo
     // GRUPO + "_" + nombre_filtro + "_" + nombre_base + ".bmp" + '\0'
     size_t longitud_total = strlen(GRUPO) + 1 + strlen(nombre_filtro) + 1 + strlen(nombre_base) + 4 + 1;
-    
+
     // Reservar memoria para el nombre del archivo de salida
     *nombre_archivo_salida = malloc(longitud_total);
-    if (*nombre_archivo_salida == NULL) {
+    if (*nombre_archivo_salida == NULL)
+    {
         printf("Error: No se pudo reservar memoria para el nombre del archivo.\n");
         free(nombre_base);
         return;
     }
-    
+
     // Construir el nombre: GRUPO_filtro_archivo.bmp
     snprintf(*nombre_archivo_salida, longitud_total, "%s_%s_%s.bmp", GRUPO, nombre_filtro, nombre_base);
-    
+
     free(nombre_base);
 }
 
+int cargar_archivo_bmp(const char *nombre_archivo, BMP *img)
+{
 
+    FILE *pf = fopen(nombre_archivo, "rb");
+    if (!pf)
+        return ERROR_DE_MEMORIA;
 
-int cargar_archivo_bmp(const char *nombre_archivo, BMP *bmp)
+    img->fileName = malloc(strlen(nombre_archivo) + 1);
+    if (img->fileName == NULL)
+    {
+        fclose(pf);
+        return ERROR_DE_MEMORIA;
+    }
+    strcpy(img->fileName, nombre_archivo);
+
+    fread(&img->fileheader, sizeof(BITMAPFILEHEADER), 1, pf);
+    fread(&img->infoheader, sizeof(BITMAPINFOHEADER), 1, pf);
+
+    int width = img->infoheader.biWidth;
+    int height = img->infoheader.biHeight;
+    int bpp = img->infoheader.biBitCount;
+
+    img->abs_height = (height > 0) ? height : -height;
+    img->bottom_up = (height > 0) ? 1 : 0;
+    img->rowSize = row_bytes(width, bpp);
+
+    img->dataSize = (size_t)img->rowSize * (size_t)img->abs_height;
+    img->data = malloc(img->dataSize);
+
+    if (!img->data)
+    {
+        if (verbose_mode)
+            printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
+        free(img->fileName);
+        fclose(pf);
+        return ERROR_DE_MEMORIA;
+    }
+
+    if (fseek(pf, img->fileheader.bfOffBits, SEEK_SET) != 0)
+    {
+        fclose(pf);
+        if (verbose_mode)
+            printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
+        free(img->data);
+        free(img->fileName);
+        return ERROR_DE_ARCHIVO;
+    }
+
+    if (fread(img->data, 1, img->dataSize, pf) != img->dataSize)
+    {
+        fclose(pf);
+        if (verbose_mode)
+            printf("[INFO] Liberando memoria BMP: %s ...\n", img.fileName);
+        free(img->data);
+        free(img->fileName);
+        return ERROR_DE_ARCHIVO;
+    }
+
+    fclose(pf);
+    return 0;
+}
+
+int cargar_archivo_bmp_old(const char *nombre_archivo, BMP *bmp)
 {
     // Implementación de carga de archivo BMP
     FILE *archivo = fopen(nombre_archivo, "rb");
@@ -103,10 +169,14 @@ int guardar_archivo_bmp(const char *nombre_archivo, const BMP *bmp, uint8_t *dat
     return 0;
 }
 
-void liberar_memoria_bmp(BMP *bmp)
+void free_bmp(BMP *bmp)
 {
     if (bmp != NULL)
     {
+        if (verbose_mode)
+            printf("[INFO] Liberando memoria BMP: %s ...\n", bmp->fileName);
+
+        free(bmp->data);
         free(bmp->fileName);
         free(bmp);
     }

@@ -36,7 +36,20 @@ typedef struct
     char* fileName;
     BITMAPFILEHEADER fileheader;
     BITMAPINFOHEADER infoheader;
+} BMP_old;
+
+typedef struct
+{
+    char* fileName;
+    BITMAPFILEHEADER fileheader;
+    BITMAPINFOHEADER infoheader;
+    int abs_height;
+    int bottom_up;
+    int rowSize;
+    size_t dataSize;
+    uint8_t *data;
 } BMP;
+
 
 extern bool verbose_mode ;
 

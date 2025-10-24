@@ -5,7 +5,7 @@
 #include <stdio.h>
 #include <stdbool.h>
 
-void info(BMP *img);
+void info(char * fileName);
 bool validar(char * fileName);
 void help();
 

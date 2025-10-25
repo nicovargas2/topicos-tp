@@ -78,7 +78,7 @@ int tonalidad_azul(char *fileName, int factor)
         }
     } // fin del filtro
 
-    generar_nombre_archivo(&img, "tonalidad-azul", &nombre_archivo_procesado);
+    generar_nombre_archivo_factor(&img, "tonalidad-azul", &nombre_archivo_procesado,factor);
 
     if (guardar_archivo_bmp(nombre_archivo_procesado, &img, data, dataSize) != 0)
     {
@@ -180,7 +180,7 @@ int tonalidad_verde(char *fileName, int factor)
         }
     } // fin del filtro
 
-    generar_nombre_archivo(&img, "tonalidad-verde", &nombre_archivo_procesado);
+    generar_nombre_archivo_factor(&img, "tonalidad-verde", &nombre_archivo_procesado,factor);
 
     if (guardar_archivo_bmp(nombre_archivo_procesado, &img, data, dataSize) != 0)
     {
@@ -282,7 +282,7 @@ int tonalidad_roja(char *fileName, int factor)
         }
     } // fin del filtro
 
-    generar_nombre_archivo(&img, "tonalidad-roja", &nombre_archivo_procesado);
+    generar_nombre_archivo_factor(&img, "tonalidad-roja", &nombre_archivo_procesado,factor);
 
     if (guardar_archivo_bmp(nombre_archivo_procesado, &img, data, dataSize) != 0)
     {
@@ -386,7 +386,7 @@ int aumentar_contraste(char *fileName, int factor)
         }
     }
 
-    generar_nombre_archivo(&img, "aumentar-contraste", &nombre_archivo_procesado);
+    generar_nombre_archivo_factor(&img, "aumentar-contraste", &nombre_archivo_procesado,factor);
 
     if (guardar_archivo_bmp(nombre_archivo_procesado, &img, data, dataSize) != 0)
     {
@@ -494,7 +494,7 @@ int reducir_contraste(char *fileName, int factor)
         }
     }
 
-    generar_nombre_archivo(&img, nombre_filtro, &nombre_archivo_procesado);
+    generar_nombre_archivo_factor(&img, nombre_filtro, &nombre_archivo_procesado,factor);
 
     if (guardar_archivo_bmp(nombre_archivo_procesado, &img, data, dataSize) != 0)
     {
@@ -629,7 +629,7 @@ int recortar(char *fileName, int factor)
         img.fileheader.bfSize = img.fileheader.bfOffBits + img.infoheader.biSizeImage;
     }
 
-    generar_nombre_archivo(&img, nombre_filtro, &nombre_archivo_procesado);
+    generar_nombre_archivo_factor(&img, nombre_filtro, &nombre_archivo_procesado,factor);
 
     if (guardar_archivo_bmp(nombre_archivo_procesado, &img, data, dataSize) != 0)
     {
@@ -757,7 +757,7 @@ int achicar(char *fileName, int factor)
     img.infoheader.biSizeImage = (uint32_t)newDataSize;
     img.fileheader.bfSize = img.fileheader.bfOffBits + img.infoheader.biSizeImage;
 
-    generar_nombre_archivo(&img, nombre_filtro, &nombre_archivo_procesado);
+    generar_nombre_archivo_factor(&img, nombre_filtro, &nombre_archivo_procesado,factor);
 
     if (guardar_archivo_bmp(nombre_archivo_procesado, &img, newData, newDataSize) != 0)
     {

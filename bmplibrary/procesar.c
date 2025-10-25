@@ -281,7 +281,7 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
         char *parametro;
     } FiltroIndice;
 
-    BMP img1, img2;
+    //BMP img1, img2;
 
     // Paso 2: Recorrer filtros_a_aplicar y crear array de índices a procesar
     FiltroIndice indices_a_procesar[cont_filtros_validos];
@@ -334,101 +334,83 @@ int procesar_filtros(Filtro filtros_a_aplicar[], const int cont_filtros_validos,
         switch (indices_a_procesar[i].indice)
         {
         case 0:
-            printf("Aplicando filtro --negativo\n");
             resultado = negativo(archivos_bmp[0]);
             if (resultado != 0)
                 printf("ERROR: codigo %d\n", resultado);
             break;
         case 1:
-            printf("Aplicando filtro --escala-de-grises\n");
             resultado = escala_de_grises(archivos_bmp[0]);
             if (resultado != 0)
                 printf("ERROR: codigo %d\n", resultado);
             break;
         case 2:
-            printf("Aplicando filtro --espejo-horizontal\n");
             resultado = espejar_horizontal(archivos_bmp[0]);
             if (resultado != 0)
                 printf("ERROR: codigo %d\n", resultado);
             break;
         case 3:
-            printf("Aplicando filtro --espejo-vertical\n");
             resultado = espejar_vertical(archivos_bmp[0]);
             if (resultado != 0)
                 printf("ERROR: codigo %d\n", resultado);
             break;
         case 4:
-            printf("Aplicando filtro --rotar-derecha\n");
             resultado = rotar_derecha(archivos_bmp[0]);
             if (resultado != 0)
                 printf("ERROR: codigo %d\n", resultado);
             break;
         case 5:
-            printf("Aplicando filtro --rotar-izquierda\n");
             resultado = rotar_izquierda(archivos_bmp[0]);
             if (resultado != 0)
                 printf("ERROR: codigo %d\n", resultado);
             break;
         case 6:
-            printf("Aplicando filtro --concatenar-horizontal\n");
             resultado = concatenar_horizontal(archivos_bmp[0], archivos_bmp[1]);
             if (resultado != 0)
                 printf("ERROR: codigo %d\n", resultado);
             break;
         case 7:
-            printf("Aplicando filtro --concatenar-vertical\n");
             resultado = concatenar_vertical(archivos_bmp[0], archivos_bmp[1]);
             if (resultado != 0)
                 printf("ERROR: codigo %d\n", resultado);
             break;
         case 8:
-            printf("Aplicando filtro --comodin\n");
             resultado = comodin(archivos_bmp[0]);
             if (resultado != 0)
                 printf("ERROR: codigo %d\n", resultado);
             break;
         case 9:
-            printf("Aplicando filtro --info\n");
             info(archivos_bmp[0]);
             break;
         case 10:
-            printf("Aplicando filtro --aumentar-contraste=%s\n", indices_a_procesar[i].parametro);
             resultado = aumentar_contraste(archivos_bmp[0], atoi(indices_a_procesar[i].parametro));
             if (resultado != 0)
                 printf("ERROR: codigo %d\n", resultado);
             break;
         case 11:
-            printf("Aplicando filtro --reducir-contraste=%s\n", indices_a_procesar[i].parametro);
             resultado = reducir_contraste(archivos_bmp[0], atoi(indices_a_procesar[i].parametro));
             if (resultado != 0)
                 printf("ERROR: codigo %d\n", resultado);
             break;
         case 12:
-            printf("Aplicando filtro --tonalidad-azul=%s\n", indices_a_procesar[i].parametro);
             tonalidad_azul(archivos_bmp[0], atoi(indices_a_procesar[i].parametro));
             break;
         case 13:
-            printf("Aplicando filtro --tonalidad-verde=%s\n", indices_a_procesar[i].parametro);
             tonalidad_verde(archivos_bmp[0], atoi(indices_a_procesar[i].parametro));
             break;
         case 14:
-            printf("Aplicando filtro --tonalidad-roja=%s\n", indices_a_procesar[i].parametro);
             tonalidad_roja(archivos_bmp[0], atoi(indices_a_procesar[i].parametro));
             break;
         case 15:
-            printf("Aplicando filtro --recortar=%s\n", indices_a_procesar[i].parametro);
             resultado = recortar(archivos_bmp[0], atoi(indices_a_procesar[i].parametro));
             if (resultado != 0)
                 printf("ERROR: codigo %d\n", resultado);
             break;
         case 16:
-            printf("Aplicando filtro --achicar=%s\n", indices_a_procesar[i].parametro);
             resultado = achicar(archivos_bmp[0], atoi(indices_a_procesar[i].parametro));
             if (resultado != 0)
                 printf("ERROR: codigo %d\n", resultado);
             break;
         case 17:
-            printf("Aplicando filtro --validar\n");
             break;
         default:
             printf("Índice de filtro desconocido: %d\n", indices_a_procesar[i].indice);

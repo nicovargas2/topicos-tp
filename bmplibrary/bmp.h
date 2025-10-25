@@ -57,7 +57,7 @@ void generar_nombre_archivo(BMP *bmp, const char *nombre_filtro, char **nombre_a
 void generar_nombre_archivo_factor(BMP *bmp, const char *nombre_filtro, char **nombre_archivo_salida,int factor);
 int cargar_archivo_bmp(const char *nombre_archivo, BMP *bmp);
 int guardar_archivo_bmp(const char *nombre_archivo, const BMP *bmp, uint8_t *data, size_t dataSize);
-void liberar_memoria_bmp(BMP *bmp);
+void free_bmp(BMP *bmp);
 int row_bytes(int width, int bpp);
 
 #endif // BMP_H_INCLUDED

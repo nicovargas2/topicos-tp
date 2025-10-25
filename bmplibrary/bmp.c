@@ -219,7 +219,6 @@ void free_bmp(BMP *bmp)
 
         free(bmp->data);
         free(bmp->fileName);
-        free(bmp);
     }
 }
 
